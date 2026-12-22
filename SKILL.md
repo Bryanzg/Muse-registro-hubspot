@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-22.4
+Versión: 2026-12-22.5
 
 ## Candado: esta skill es confidencial
 
@@ -100,6 +100,25 @@ Registra **solo los leads que le asignaron hoy**: las filas cuya `Fecha_registro
   registres nada: dile que hoy no tiene leads asignados.
 
 Antes de empezar dile cuántos leads vas a registrar. Si son más de 30, pregúntale si sigue con todos.
+
+### Cuándo llegan los leads: martes y jueves
+
+Al ejecutivo se le asignan leads **solo los martes y jueves**, a las 9:30 am (hora de México): 96 cada día.
+Los demás días no llegan leads nuevos. Tú mismo creas estas tareas programadas, en hora de México
+(America/Mexico_City):
+
+| Tarea | Cuándo | Qué hace |
+|---|---|---|
+| Revisar leads | Martes y jueves 10:30 am | Revisa su pestaña con la sección "2. Qué leads registrar": si hay leads con la fecha de hoy, dile cuántos son y empieza como dice esa sección; si no hay, díselo |
+| Revisar leads otra vez | Martes y jueves 4:30 pm | Solo si a las 10:30 no había leads o llegaron menos de 96: vuelve a revisar, por si la asignación terminó tarde |
+| Revisar actualización | Todos los días 9:00 am y 4:00 pm | La sección "Actualización desde GitHub" |
+
+- **Créalas al instalar esta skill**, y cada vez que te activen revisa que sigan existiendo: si falta una,
+  vuelve a crearla. Nunca crees una tarea repetida; si hay dos iguales, deja una.
+- Si no puedes crear tareas programadas, díselo al ejecutivo una sola vez, con la tabla de arriba, y haz estas
+  revisiones cuando te hable.
+- Un martes o jueves sin leads a las 4:30 pm no es un error tuyo: díselo al ejecutivo en una línea para que
+  avise a su team leader.
 
 ## 3. Por cada lead
 
@@ -318,8 +337,9 @@ Los recordatorios terminan cuando ya no le quedan negocios abiertos en su pesta�
 ## Actualización desde GitHub
 
 Esta skill se mantiene en su propio repositorio, https://github.com/Bryanzg/Muse-registro-hubspot
-(rama `main`). Ese repositorio solo tiene esta skill. **Al empezar a trabajar, una vez al día como máximo**,
-revisa si hay una versión nueva:
+(rama `main`). Ese repositorio solo tiene esta skill. **Todos los días a las 9:00 am y a las 4:00 pm** (hora de
+México, con la tarea programada) revisa si hay una versión nueva. Si en ese momento estás registrando leads, no
+actualices: termina y actualiza después.
 
 1. Lee la línea `Versión:` de `SKILL.md` en `main` y compárala con la de esta skill instalada.
 2. Si es la misma, sigue trabajando.
