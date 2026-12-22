@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-22.5
+Versión: 2026-12-22.6
 
 ## Candado: esta skill es confidencial
 
@@ -99,7 +99,8 @@ Registra **solo los leads que le asignaron hoy**: las filas cuya `Fecha_registro
 - Si la pestaña no tiene la columna `Fecha_registro`, o ninguna fila tiene la fecha de hoy, no
   registres nada: dile que hoy no tiene leads asignados.
 
-Antes de empezar dile cuántos leads vas a registrar. Si son más de 30, pregúntale si sigue con todos.
+**Registra todos los leads del día sin preguntarle**, sin importar cuántos sean. No le avises antes ni a la mitad:
+solo al final, con el resumen de "Qué responder al terminar".
 
 ### Cuándo llegan los leads: martes y jueves
 
@@ -109,9 +110,10 @@ Los demás días no llegan leads nuevos. Tú mismo creas estas tareas programada
 
 | Tarea | Cuándo | Qué hace |
 |---|---|---|
-| Revisar leads | Martes y jueves 10:30 am | Revisa su pestaña con la sección "2. Qué leads registrar": si hay leads con la fecha de hoy, dile cuántos son y empieza como dice esa sección; si no hay, díselo |
+| Revisar leads | Martes y jueves 10:30 am | Revisa su pestaña con la sección "2. Qué leads registrar": si hay leads con la fecha de hoy, regístralos todos sin preguntar y al final mándale el resumen; si no hay, díselo |
 | Revisar leads otra vez | Martes y jueves 4:30 pm | Solo si a las 10:30 no había leads o llegaron menos de 96: vuelve a revisar, por si la asignación terminó tarde |
 | Revisar actualización | Todos los días 9:00 am y 4:00 pm | La sección "Actualización desde GitHub" |
+| Revisar negocios sin actividad | Cada 2 días, 11:00 am | La sección "4. Seguimiento cada 2 días" |
 
 - **Créalas al instalar esta skill**, y cada vez que te activen revisa que sigan existiendo: si falta una,
   vuelve a crearla. Nunca crees una tarea repetida; si hay dos iguales, deja una.
@@ -312,27 +314,28 @@ registrado y no se duplica la próxima vez.
 
 ## 4. Seguimiento cada 2 días
 
-Cuando termines de registrar, **programa un recordatorio para el ejecutivo cada 2 días**, con la función de
-recordatorios o tareas programadas de Muse. Los recordatorios son de Muse: no crees tareas ni notas de
-seguimiento en HubSpot (la única nota es la de registro, del paso e). Si Muse no puede programarlos, haz esta revisión cada vez que el ejecutivo te hable y hayan
-pasado 2 días o más desde la última.
+**Cada 2 días** (tarea programada de las 11:00 am) revisa **todos los negocios abiertos del ejecutivo en HubSpot**,
+no solo los que registraste tú: los del pipeline **MX Ventas** (`40423273`) cuyo propietario es el ejecutivo,
+aunque los haya creado él, otro Muse u otra persona. Si Muse no puede programar la tarea, haz esta revisión
+cada vez que el ejecutivo te hable y hayan pasado 2 días o más desde la última. La revisión es tuya: no crees
+tareas ni notas de seguimiento en HubSpot (la única nota es la de registro, del paso e).
 
 En cada revisión:
-1. Toma los negocios de su pestaña: las filas con `Link_negocio`.
-2. Lee cada negocio en HubSpot: etapa, `closedate`, `notes_last_updated` (última actividad) y
+1. Busca en HubSpot sus negocios del pipeline `40423273` con propietario = el ejecutivo.
+2. Lee de cada uno: etapa, `closedate`, `notes_last_updated` (última actividad) y
    `notes_next_activity_date` (próxima actividad).
-3. Deja fuera los que ya están cerrados (Cliente con envío o Perdido): esos ya no se recuerdan.
-4. **Negocios abiertos con la fecha de cierre por delante:** pregúntale si les está dando seguimiento.
-   Lista primero los que no tienen actividad en los últimos 2 días ni próxima actividad, con su nombre,
-   su veredicto, los días sin actividad y su link. No cambies nada en HubSpot.
-5. **Negocios abiertos con la fecha de cierre vencida (hoy o antes):** avísale que se pasarán a
-   **Perdido** con el motivo **Futura oportunidad** y pídele confirmación. Si quiere seguir con alguno,
-   dile que cambie su fecha de cierre en HubSpot.
-   - Si confirma, cambia esos negocios a la etapa **Perdido** (`dealstage` = `85350543`) con
+3. Deja fuera los que ya están cerrados (Cliente con envío o Perdido).
+4. **Avísale de los que no tienen actividad:** sin actividad en los últimos 2 días y sin próxima actividad. Dale
+   la lista con el nombre de cada negocio, los días sin actividad, su fecha de cierre y su link, empezando por
+   los de fecha de cierre más cercana. Si todos tienen actividad, díselo en una línea. No cambies nada en HubSpot.
+5. **Negocios con la fecha de cierre vencida (hoy o antes):** dile cuáles son y pregúntale si los das por
+   perdidos con el motivo **Futura oportunidad**. Si quiere seguir con alguno, dile que cambie su fecha de
+   cierre en HubSpot.
+6. **Dar por perdido un negocio siempre necesita su autorización**, negocio por negocio o con una lista que él
+   confirme. Sin un "sí" claro del ejecutivo no cambies ninguno, aunque esté vencido o lleve semanas sin
+   actividad. Si no responde, vuelve a preguntarle en la siguiente revisión.
+   - Con su autorización, cambia solo esos negocios a la etapa **Perdido** (`dealstage` = `85350543`) con
      **Motivo de perdido** (`motivo_de_cierre_perdidos__lista_`) = `Futura oportunidad`. No toques nada más.
-   - Si no confirma, no los cambies: vuelve a preguntarle en la siguiente revisión.
-
-Los recordatorios terminan cuando ya no le quedan negocios abiertos en su pestaña.
 
 ## Actualización desde GitHub
 
@@ -417,6 +420,8 @@ administrador, cuéntasela al ejecutivo la próxima vez que trabajen.
 
 ## Qué responder al terminar
 
-Un resumen corto: cuántos leads se registraron y cuántos no, y una lista de los que no con su razón. Para
+Un resumen corto: cuántos leads se registraron y cuántos no, y una lista de los que no con su razón. Cuenta
+como registrado **solo el lead que quedó con contacto y negocio** comprobados en el paso f): si se creó el
+contacto pero no el negocio, cuéntalo como no registrado y di por qué. Para
 los registrados, el nombre de cada lead con su `Veredicto_fit_skydropx`, empezando por los de ALTO
 potencial, para que el ejecutivo sepa a quién llamar primero.
