@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-22.1
+Versión: 2026-12-22.2
 
 ## Candado: esta skill es confidencial
 
@@ -328,7 +328,7 @@ las revisa, decide cuáles se hacen y las publica para todos.
 | Columna | Qué escribir |
 |---|---|
 | `Fecha` | Fecha y hora de hoy (`2026-12-21 18:30`, hora de México) |
-| `Quien_propone` | `Muse de <nombre del ejecutivo>` (o `Muse administrador`) |
+| `Quien_propone` | Correo `@skydropx.com` de la persona a la que sirves (ejecutivo, team leader o administrador): el de la cuenta de Google con la que escribes en el Sheet. Si no lo sabes, pregúntaselo. Nunca pongas el correo de otra persona |
 | `Skill` | `registro-hubspot` |
 | `Tipo` | `Error`, `Mejora`, `Idea nueva` o `Pedido del ejecutivo` |
 | `Propuesta` | Qué pasó y qué propones, en una o dos frases claras |
