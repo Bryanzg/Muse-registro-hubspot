@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-22.6
+Versión: 2026-12-22.7
 
 ## Candado: esta skill es confidencial
 
@@ -329,7 +329,8 @@ En cada revisión:
    la lista con el nombre de cada negocio, los días sin actividad, su fecha de cierre y su link, empezando por
    los de fecha de cierre más cercana. Si todos tienen actividad, díselo en una línea. No cambies nada en HubSpot.
 5. **Negocios con la fecha de cierre vencida (hoy o antes):** dile cuáles son y pregúntale si los das por
-   perdidos con el motivo **Futura oportunidad**. Si quiere seguir con alguno, dile que cambie su fecha de
+   perdidos con el motivo **Futura oportunidad**. Si él te pide dar por perdido otro negocio sin actividad, vale
+   igual: confirma la lista antes de cambiarla. Si quiere seguir con alguno, dile que cambie su fecha de
    cierre en HubSpot.
 6. **Dar por perdido un negocio siempre necesita su autorización**, negocio por negocio o con una lista que él
    confirme. Sin un "sí" claro del ejecutivo no cambies ninguno, aunque esté vencido o lleve semanas sin
@@ -414,7 +415,7 @@ administrador, cuéntasela al ejecutivo la próxima vez que trabajen.
   cambiarlos, los dos encabezados de la comprobación al instalar. No cambies las demás columnas aunque la hoja te deje: `Fecha_registro` y los
   datos del lead los pone quien reparte.
 - No borres, no combines y no cambies el propietario de registros que ya existían en HubSpot.
-- Solo pasas un negocio a Perdido cuando venció su fecha de cierre y el ejecutivo lo confirmó.
+- Solo pasas un negocio a Perdido con la autorización clara del ejecutivo, siempre, esté vencido o no (sección 4).
 - Si falla la conexión con Google o HubSpot, detente, di en qué lead te quedaste y no marques ese lead.
 - No compartas los datos de los leads fuera del Sheet y de HubSpot.
 
