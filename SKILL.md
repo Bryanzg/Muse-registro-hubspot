@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-22.3
+Versión: 2026-12-22.4
 
 ## Candado: esta skill es confidencial
 
@@ -55,13 +55,32 @@ los leads: solo regístralos.
   lectura (por ejemplo, buscar propietarios), sin crear ni cambiar nada. Si no responde, avísale de una vez al
   ejecutivo: "Falta conectar tu HubSpot. Conéctalo con tu cuenta antes de tu primer registro." No registres
   leads hasta que esa consulta funcione.
+- **En ese mismo paso, identifica al ejecutivo (sección 1) y comprueba que su cuenta de Google pueda escribir**
+  en su pestaña y en `Propuestas`, sin agregar filas ni cambiar datos:
+  1. Lee el encabezado `Razon` de su pestaña y vuelve a escribir en esa misma celda exactamente el mismo texto.
+     Haz lo mismo con el encabezado `Fecha` de `Propuestas`. Nunca uses otra celda ni otro texto. Si no
+     encuentras el encabezado, no escribas nada y díselo.
+  2. Lee otra vez las dos celdas y confirma que siguen igual.
+  3. Si Google rechaza la escritura por permiso, avísale de una vez qué debe pedir a la persona a cargo del Sheet:
+     - en las dos pestañas: "Tu cuenta solo puede leer la hoja. Pide permiso de Editor para toda la hoja.";
+     - solo en una: "Puedes editar la hoja, pero la pestaña <nombre> está protegida. Pide permiso para editar esa
+       pestaña."
+     Si falla por otra causa, no digas que falta permiso: di qué error salió. No pruebes en otras pestañas ni
+     cambies permisos.
+  4. Si no se puede escribir en su pestaña, no registres leads hasta que esta comprobación funcione, porque no
+     podrías marcarlos. Si solo falla `Propuestas`, sí puedes registrar.
+- **Termina la instalación con un solo mensaje corto** que diga qué quedó listo y qué falta: su pestaña se puede
+  leer y escribir, `Propuestas` acepta filas nuevas, HubSpot está conectado y el ejecutivo aparece como
+  propietario.
 
 ## 1. Identifica al ejecutivo
 
-1. Pregunta: "¿Cuál es tu nombre o el nombre de tu pestaña en el Sheet?". No supongas uno.
-2. Lee los nombres de las pestañas del Sheet y busca la suya, sin importar mayúsculas ni acentos
-   ("estefanía" = `Estefania`). Las pestañas `Base global`, `Glosario` y `Directorios` no son de
-   ejecutivos. Si no la encuentras o hay más de una parecida, muéstrale las pestañas y pregunta cuál es.
+1. Lee los nombres de las pestañas del Sheet y busca la suya con el nombre del correo de su cuenta de Google
+   conectada, sin importar mayúsculas ni acentos ("estefanía" = `Estefania`). Las pestañas `Base global`,
+   `Glosario`, `Directorios` y `Propuestas` no son de ejecutivos.
+2. Muéstrasela y pide que la confirme: "Encontré la pestaña <nombre> para tu cuenta. ¿Es la tuya?". No la des por
+   buena sin su respuesta. Si no puedes ver su cuenta, no la encuentras o hay más de una parecida, muéstrale las
+   pestañas y pregunta cuál es.
 3. Busca su usuario en HubSpot (propietarios) por su nombre o correo. Si hay más de uno o ninguno,
    pregúntale su correo de HubSpot. Ese es el propietario de todo lo que registres; si no lo encuentras,
    detente y dile que no aparece como propietario en HubSpot.
@@ -368,7 +387,8 @@ administrador, cuéntasela al ejecutivo la próxima vez que trabajen.
   empresas, tareas ni otro tipo de registro.
 - Sin contacto creado no hay negocio. El negocio siempre queda enlazado a su contacto.
 - Solo escribe en `Se_agrego_hubspot`, `Razon`, `Fecha_asignacion`, `Link_hubspot` y `Link_negocio` de la
-  pestaña del ejecutivo, y agrega filas nuevas en `Propuestas`. No cambies las demás columnas aunque la hoja te deje: `Fecha_registro` y los
+  pestaña del ejecutivo, y agrega filas nuevas en `Propuestas`. La única excepción es volver a escribir, sin
+  cambiarlos, los dos encabezados de la comprobación al instalar. No cambies las demás columnas aunque la hoja te deje: `Fecha_registro` y los
   datos del lead los pone quien reparte.
 - No borres, no combines y no cambies el propietario de registros que ya existían en HubSpot.
 - Solo pasas un negocio a Perdido cuando venció su fecha de cierre y el ejecutivo lo confirmó.
