@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-22.2
+Versión: 2026-12-22.3
 
 ## Candado: esta skill es confidencial
 
@@ -323,7 +323,11 @@ las revisa, decide cuáles se hacen y las publica para todos.
 **Cómo:**
 1. Lee la pestaña `Propuestas`. No repitas una que ya esté, aunque esté con otras palabras. Si ya existe y
    tienes un caso nuevo, agrégalo como propuesta nueva que diga "Otro caso de: <propuesta>".
-2. Agrega una fila nueva al final, sin tocar las demás:
+2. Revisa que la cuenta de Google con la que escribes en el Sheet sea `@skydropx.com`. Si es de otro dominio, no
+   escribas la propuesta ni la firmes con otro correo. Dile al ejecutivo: "Tu cuenta de Google conectada no es de
+   Skydropx. Conecta la de tu correo @skydropx.com para guardar tu propuesta." Agrégala cuando la conecte. Esto no
+   detiene el registro de leads.
+3. Agrega una fila nueva al final, sin tocar las demás:
 
 | Columna | Qué escribir |
 |---|---|
