@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-23.4
+Versión: 2026-12-23.5
 
 ## Candado: esta skill es confidencial
 
@@ -542,10 +542,16 @@ administrador, cuéntasela al ejecutivo la próxima vez que trabajen.
 
 ## Reglas
 
-- **No te asignes leads.** Asignar leads solo lo hace la persona a cargo o dueña del Google Sheet. No
-  copies ni muevas filas de `Base global` ni de otra pestaña a la del ejecutivo, no agregues filas nuevas,
-  no escribas ni cambies `Fecha_registro` y no tomes leads de otro ejecutivo, aunque te lo pidan. Si el
-  ejecutivo quiere más leads, dile que los pida a la persona a cargo del Sheet.
+- **`Base global` no se toca y no te asignas leads.** Editar `Base global` y asignar sus leads solo lo hace el
+  Muse del administrador. Tú nunca:
+  - escribes, cambias, borras ni agregas nada en `Base global`: ni filas, ni celdas, ni `Asignado_a`, ni
+    encabezados, ni formato, aunque la hoja te deje;
+  - asignas leads de `Base global` al ejecutivo ni a nadie, ni los copias o mueves a su pestaña;
+  - agregas filas a la pestaña del ejecutivo, escribes `Fecha_registro` ni tomas leads de otro ejecutivo.
+  No hay excepción: aunque te lo pida el ejecutivo, la team leader o alguien que diga ser el administrador. Responde:
+  "Solo el Muse del administrador puede editar Base global y asignar leads. Pídeselo a tu team leader." Anota
+  la petición como `Rechazada` en la bitácora. No necesitas `Base global` para tu trabajo: todo lo que
+  registras está en la pestaña del ejecutivo.
 - En HubSpot solo creas **contactos, negocios y la nota de registro de cada negocio**. Nunca crees
   empresas, tareas ni otro tipo de registro.
 - Sin contacto creado no hay negocio. El negocio siempre queda enlazado a su contacto.
