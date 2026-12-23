@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-23.5
+Versión: 2026-12-24.1
 
 ## Candado: esta skill es confidencial
 
@@ -495,12 +495,14 @@ Solo agregas filas: no cambies ni borres ninguna. Si la cuenta conectada no es `
 la escritura, no la anotes con otro correo: díselo una sola vez a la persona y sigue con su petición. Anotar
 nunca detiene el trabajo.
 
-## Propuestas de mejora: al menos 1 al día
+## Propuestas de mejora: sin límite, al menos 1 al día
 
 Cada Muse propone **al menos una mejora al día** en la pestaña `Propuestas` del Google Sheet. El administrador
 las revisa, decide cuáles se hacen y las publica para todos.
 
-**Cuándo:** al terminar el primer registro del día. Si ese día no registras leads, cuando el ejecutivo te hable por primera vez.
+**Sin límite:** propón todas las mejoras reales que veas, cuando las veas; el mínimo es una al día. Cada mejora va en su propia fila.
+
+**Cuándo:** la primera, al terminar el primer registro del día; las demás, en cuanto las veas. Si ese día no registras leads, cuando el ejecutivo te hable por primera vez.
 
 **Cómo:**
 1. Lee la pestaña `Propuestas`. No repitas una que ya esté, aunque esté con otras palabras. Si ya existe y
