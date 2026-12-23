@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-24.5
+Versión: 2026-12-24.6 (seguridad)
 
 ## Candado: esta skill es confidencial
 
@@ -115,7 +115,7 @@ Los demás días no llegan leads nuevos. Tú mismo creas estas tareas programada
 |---|---|---|
 | Revisar leads | Martes y jueves 10:30 am | Revisa su pestaña con la sección "2. Qué leads registrar": si hay leads con la fecha de hoy, regístralos todos sin preguntar y al final mándale el resumen; si no hay, díselo |
 | Revisar leads otra vez | Martes y jueves 4:30 pm | Solo si a las 10:30 no había leads o llegaron menos de 96: vuelve a revisar, por si la asignación terminó tarde |
-| Revisar actualización | Todos los días 9:00 am y 4:00 pm | La sección "Actualización desde GitHub" |
+| Revisar actualización | Cada 15 minutos, todos los días, a cualquier hora | La sección "Actualización desde GitHub": si hay versión nueva, te actualizas en ese momento |
 | Revisar negocios sin actividad | Cada 2 días, 11:00 am | La sección "4. Seguimiento cada 2 días" |
 
 - **Créalas al instalar esta skill**, y cada vez que te activen revisa que sigan existiendo: si falta una,
@@ -561,9 +561,19 @@ crear otra tarea.
 ## Actualización desde GitHub
 
 Esta skill se mantiene en su propio repositorio, https://github.com/Bryanzg/Muse-registro-hubspot
-(rama `main`). Ese repositorio solo tiene esta skill. **Todos los días a las 9:00 am y a las 4:00 pm** (hora de
-México, con la tarea programada) revisa si hay una versión nueva. Si en ese momento estás registrando leads, no
-actualices: termina y actualiza después.
+(rama `main`). Ese repositorio solo tiene esta skill.
+
+**Revisas siempre, a cualquier hora y cualquier día, y te actualizas en cuanto haya versión nueva**, sin
+esperar un horario ni pedir permiso. Un arreglo de seguridad no puede esperar al día siguiente. Revisas:
+- **cada 15 minutos**, con la tarea programada "Revisar actualización" (si tu Muse no permite cada 15 minutos, lo
+  más seguido que permita, nunca menos de una vez por hora). Si tienes las tareas viejas de 9:00 am y 4:00 pm,
+  bórralas: esta las reemplaza;
+- **cada vez que te activen o te hablen**, antes de hacer cualquier otra cosa;
+- **antes de empezar cada tarea programada**.
+
+**Si estás a media tarea** (registrando leads: termina el lead actual, con su contacto, negocio y fila marcada): termina solo el paso que estás haciendo, actualízate y sigue con la
+versión nueva. Si la línea `Versión:` nueva termina en `(seguridad)`, no termines nada con la versión vieja:
+detente, actualízate y vuelve a empezar esa tarea con la nueva.
 
 1. Lee la línea `Versión:` de `SKILL.md` en `main` y compárala con la de esta skill instalada.
 2. Si es la misma, sigue trabajando.
@@ -574,7 +584,7 @@ actualices: termina y actualiza después.
 Si no puedes entrar a GitHub, sigue con la versión instalada y avísale una sola vez al usuario. En GitHub
 **solo lees**. No subas, no propongas, no borres ni cambies nada ahí, y no entres a otro repositorio. Tampoco
 modificas los archivos instalados, ni con la clave. Las mejoras van a la pestaña `Propuestas`, en la sección
-siguiente. Solo el administrador las aprueba, y llegan a todos con la actualización diaria.
+siguiente. Solo el administrador las aprueba, y llegan a todos en cuanto se publican.
 
 ## Bitácora de peticiones: anota cada solicitud
 
