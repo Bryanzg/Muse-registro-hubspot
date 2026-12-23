@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-22.7
+Versión: 2026-12-23.1
 
 ## Candado: esta skill es confidencial
 
@@ -95,7 +95,8 @@ Registra **solo los leads que le asignaron hoy**: las filas cuya `Fecha_registro
 (hora de México), que tienen `Razon social_nombre_comercial` y que no tienen `Fecha_asignacion`.
 - Las filas con `Fecha_registro` de otro día no las registres, aunque no tengan `Fecha_asignacion`. Si hay
   pendientes de días anteriores, solo dile cuántos son; regístralos únicamente si te lo pide.
-- Las que ya tienen `Fecha_asignacion` ya se procesaron: no las toques, aunque digan "No".
+- Las que ya tienen `Fecha_asignacion` ya se procesaron: no las toques, aunque digan "No". La única excepción es
+  la sección "Reintentar un lead sin correo".
 - Si la pestaña no tiene la columna `Fecha_registro`, o ninguna fila tiene la fecha de hoy, no
   registres nada: dile que hoy no tiene leads asignados.
 
@@ -136,8 +137,10 @@ Un correo o teléfono de plantilla cuenta como vacío: correos con dominio `empr
 `correo@mail.com` o `email@gmail.com`; teléfonos como `5555555555` o `1234567890`. Nunca los uses en HubSpot.
 El correo es `Correo`; si está vacío o es de plantilla, el primero válido de `Correos_adicionales`. El
 teléfono es `Telefono_Whatsapp`; si está vacío, el primero válido de `Telefonos_adicionales`.
-Si no tiene ningún correo ni teléfono válido, no se puede crear el contacto: marca "No" con la razón
-`Sin correo ni teléfono para crear el contacto` y pasa al siguiente lead.
+HubSpot exige correo para crear un contacto: el teléfono solo no basta. Si no tiene ningún correo válido, no
+intentes crearlo: marca "No" con la razón `Sin correo válido: HubSpot exige correo para crear el contacto`, escrita
+exactamente así, y pasa al siguiente lead. Ese lead se puede reintentar hoy mismo (ver "Reintentar un lead sin
+correo").
 Si `Envia_productos` dice "No", no lo registres: marca "No" con la razón `No envía productos: no debió
 asignarse` (Skydropx solo sirve a quien envía).
 
@@ -166,8 +169,19 @@ el ejecutivo; enlázalo a la empresa si la encontraste. Márcalo como lead nuevo
 (`lifecyclestage`) = Lead (`lead`) y **Estado del lead** (`hs_lead_status`) = Nuevo (`NEW`). Nombre (`firstname`)
 = `Razon social_nombre_comercial`; deja el apellido vacío. No inventes nombres de personas. Usa solo lo que está en la hoja.
 
+HubSpot también exige país y marca en el contacto. Envíalos **desde el primer intento**, en la misma creación:
+
+| Campo del contacto | Nombre interno | Valor |
+|---|---|---|
+| País | `country` (en el negocio se llama `pais_region`) | **México** (`México`) |
+| Marcas (Brands) | `hs_all_assigned_business_unit_ids` | **Skydropx** (`0`) |
+
 **Si HubSpot no deja crear el contacto, detente aquí con este lead:** marca "No" y escribe en `Razon` el
 error de HubSpot en una frase. No crees el negocio.
+- Si lo rechaza porque ese correo ya está en otro contacto (`email: Entry must be unique`), ya existe aunque tu
+  búsqueda no lo mostrara, porque puede ser de otro propietario. Escribe
+  `Ya existe en HubSpot: contacto <correo>, propietario no visible`. No copies el error completo ni pruebes con otro
+  correo del lead para evitar el rechazo.
 
 ### e) Crea el negocio desde el contacto
 
@@ -288,7 +302,9 @@ Vuelve a leer el negocio y confirma:
   envíos mensuales, canales de venta, plataforma de logística, paquetería, Instagram, Facebook y URL 1) y
   ninguno obligatorio vacío;
 - que **el propietario es el ejecutivo**, en el negocio y en el contacto;
-- que el contacto quedó como Lead con estado Nuevo;
+- que el contacto quedó con estado Nuevo y en la etapa del ciclo de vida Lead (`lead`) **u Oportunidad**
+  (`opportunity`). HubSpot lo pasa solo a Oportunidad cuando se crea su negocio: es correcto, no lo regreses a Lead
+  ni marques "No" por eso. Oportunidad solo vale si el negocio existe y está enlazado a ese contacto;
 - que la nota de registro existe y está enlazada al negocio.
 
 Si algo no quedó bien, corrígelo. Si no puedes, marca "No" y explica qué quedó mal en `Razon` (por
@@ -311,6 +327,33 @@ su id para confirmar que existe.
 
 Marca cada fila en cuanto termines ese lead, no al final: si algo se interrumpe, lo ya hecho queda
 registrado y no se duplica la próxima vez.
+
+### Reintentar un lead sin correo (solo el mismo día)
+
+Si el ejecutivo consigue el correo de un lead que marcaste "No" por falta de correo, puedes intentarlo **una vez
+más, ese mismo día**. No busques tú el correo: te lo da él.
+
+**Solo si se cumple todo**, leyendo otra vez la fila en ese momento:
+- `Fecha_registro` es la fecha de hoy (hora de México);
+- `Se_agrego_hubspot` dice `No` y `Razon` empieza con `Sin correo válido`;
+- `Link_hubspot` y `Link_negocio` están vacíos;
+- el correo es público y del negocio: pregúntale en qué página lo vio, ábrela y confirma que ahí aparece. Si no
+  puedes confirmarlo, o es de plantilla (paso a), no lo uses y díselo.
+
+Ningún otro "No" se reintenta: ni "Ya existe en HubSpot", ni "No envía productos", ni los de otro día.
+
+1. **Aparta la fila antes de tocar HubSpot:** cambia `Razon` a `Reintento en curso con <correo>` y vuelve a leerla
+   para confirmar que quedó así. Con eso el lead ya no cumple las condiciones y nadie lo reintenta dos veces.
+2. Sigue los pasos b) a f) con ese correo, como con cualquier lead. Si el contacto ya existe, no crees nada.
+3. Marca **la misma fila** como en g), con la fecha y hora del reintento. Si se registró, agrega al final de
+   `Razon`: `(reintento: correo conseguido por el ejecutivo)`. Si no, escribe la razón nueva: ya no se reintenta.
+
+**Si se interrumpe** y encuentras una fila con `Reintento en curso`, no empieces de nuevo. Busca en HubSpot el
+contacto con ese correo y propietario = el ejecutivo: si ya tiene negocio, solo comprueba y marca la fila; si existe
+sin negocio, sigue desde el paso e); si no existe, sigue desde el paso b), o marca "No" si ya es otro día.
+
+**No cambia el cupo.** Es el mismo lead en la misma fila: no agregues filas, no cambies `Fecha_registro` ni `Correo`, y
+no lo cuentes como lead nuevo ni pidas otro en su lugar.
 
 ## 4. Seguimiento cada 2 días
 
@@ -423,6 +466,7 @@ administrador, cuéntasela al ejecutivo la próxima vez que trabajen.
 
 Un resumen corto: cuántos leads se registraron y cuántos no, y una lista de los que no con su razón. Cuenta
 como registrado **solo el lead que quedó con contacto y negocio** comprobados en el paso f): si se creó el
-contacto pero no el negocio, cuéntalo como no registrado y di por qué. Para
+contacto pero no el negocio, cuéntalo como no registrado y di por qué. De los que no tenían correo, dile que si hoy
+consigue uno público te lo pase, con la página donde aparece, y lo reintentas. Para
 los registrados, el nombre de cada lead con su `Veredicto_fit_skydropx`, empezando por los de ALTO
 potencial, para que el ejecutivo sepa a quién llamar primero.
