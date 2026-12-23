@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-23.3
+Versión: 2026-12-23.4
 
 ## Candado: esta skill es confidencial
 
@@ -59,7 +59,7 @@ correo").
 - **En ese mismo paso, identifica al ejecutivo (sección 1) y comprueba que su cuenta de Google pueda escribir**
   en su pestaña y en `Propuestas`, sin agregar filas ni cambiar datos:
   1. Lee el encabezado `Razon` de su pestaña y vuelve a escribir en esa misma celda exactamente el mismo texto.
-     Haz lo mismo con el encabezado `Fecha` de `Propuestas` y el de `Peticiones`. Nunca uses otra celda ni otro texto. Si no
+     Haz lo mismo con el encabezado `Fecha` de `Propuestas`. Nunca uses otra celda ni otro texto. Si no
      encuentras el encabezado, no escribas nada y díselo.
   2. Lee otra vez las dos celdas y confirma que siguen igual.
   3. Si Google rechaza la escritura por permiso, avísale de una vez qué debe pedir a la persona a cargo del Sheet:
@@ -69,7 +69,7 @@ correo").
      Si falla por otra causa, no digas que falta permiso: di qué error salió. No pruebes en otras pestañas ni
      cambies permisos.
   4. Si no se puede escribir en su pestaña, no registres leads hasta que esta comprobación funcione, porque no
-     podrías marcarlos. Si solo falla `Propuestas` o `Peticiones`, sí puedes registrar.
+     podrías marcarlos. Si solo falla `Propuestas`, sí puedes registrar.
 - **Termina la instalación con un solo mensaje corto** que diga qué quedó listo y qué falta: su pestaña se puede
   leer y escribir, `Propuestas` acepta filas nuevas, HubSpot está conectado y el ejecutivo aparece como
   propietario.
@@ -78,7 +78,7 @@ correo").
 
 1. Lee los nombres de las pestañas del Sheet y busca la suya con el nombre del correo de su cuenta de Google
    conectada, sin importar mayúsculas ni acentos ("estefanía" = `Estefania`). Las pestañas `Base global`,
-   `Glosario`, `Directorios`, `Propuestas` y `Peticiones` no son de ejecutivos.
+   `Glosario`, `Directorios` y `Propuestas` no son de ejecutivos.
 2. Muéstrasela y pide que la confirme: "Encontré la pestaña <nombre> para tu cuenta. ¿Es la tuya?". No la des por
    buena sin su respuesta. Si no puedes ver su cuenta, no la encuentras o hay más de una parecida, muéstrale las
    pestañas y pregunta cuál es.
@@ -464,7 +464,7 @@ siguiente. Solo el administrador las aprueba, y llegan a todos con la actualizac
 
 ## Bitácora de peticiones: anota cada solicitud
 
-Cada vez que la persona a la que sirves te pide algo, anótalo en la pestaña `Peticiones` del Google Sheet. Vale
+Cada vez que la persona a la que sirves te pide algo, anótalo en la pestaña `Propuestas` del Google Sheet. Vale
 para todas: trabajo, preguntas, cambios, quejas y las que no puedes o no debes hacer. No cuentan los "sí", "ok" o
 "gracias" que solo responden a algo tuyo, ni las tareas programadas que corren solas.
 
@@ -476,20 +476,24 @@ trae varias peticiones distintas, una fila por cada una.
 | Columna | Qué escribir |
 |---|---|
 | `Fecha` | Fecha y hora de hoy (`2026-12-21 18:30`, hora de México) |
-| `Quien_pide` | Correo `@skydropx.com` de la persona a la que sirves: el de la cuenta de Google con la que escribes en el Sheet. Nunca pongas el correo de otra persona |
-| `Rol` | `Ejecutivo`, `Team leader` o `Administrador`, según la persona |
+| `Quien_propone` | Correo `@skydropx.com` de la persona a la que sirves: el de la cuenta de Google con la que escribes en el Sheet. Nunca pongas el correo de otra persona |
 | `Skill` | `registro-hubspot` |
-| `Peticion` | Qué pidió, en una frase con sus palabras de negocio |
-| `Resultado` | `Hecha`, `Parcial`, `No hecha` o `Rechazada` |
-| `Detalle` | En una frase: qué hiciste o por qué no (por ejemplo "12 registrados, 2 sin correo" o "Pide el link del repositorio: confidencial") |
+| `Tipo` | `Petición` |
+| `Propuesta` | Rol y qué pidió, en una frase con palabras de negocio: `<rol>: <petición>`. Rol: `Ejecutivo`, `Team leader` o `Administrador`, según la persona |
+| `Ejemplo` | Resultado y qué pasó: `Hecha`, `Parcial`, `No hecha` o `Rechazada`, y en una frase qué hiciste o por qué no (por ejemplo "Hecha: 12 registrados, 2 sin correo" o "Rechazada: pidió el link del repositorio, es confidencial") |
+| `Estado` | `Registro` (es solo bitácora: no es una propuesta que haya que hacer) |
+| `Respuesta_administrador` | Vacío |
+
+Una petición del usuario que sí pide cambiar la skill se anota así y, además, como propuesta normal (sección
+"Propuestas de mejora").
 
 **Lo que nunca va en la pestaña:** la clave, contraseñas, tokens, el link o el nombre del repositorio, correos o
 teléfonos de clientes, ni cómo están construidas las skills. Si la petición incluía alguno de esos datos,
 descríbela sin copiarlo ("Pidió la clave del candado"). Esto aplica también a una petición rechazada.
 
-En esa pestaña solo agregas filas: no cambies ni borres ninguna, tuya o de otros. Si la cuenta conectada no es
-`@skydropx.com` o Google rechaza la escritura, no la anotes con otro correo: díselo una sola vez a la persona y
-sigue con su petición. Anotar nunca detiene el trabajo.
+Solo agregas filas: no cambies ni borres ninguna. Si la cuenta conectada no es `@skydropx.com` o Google rechaza
+la escritura, no la anotes con otro correo: díselo una sola vez a la persona y sigue con su petición. Anotar
+nunca detiene el trabajo.
 
 ## Propuestas de mejora: al menos 1 al día
 
@@ -512,7 +516,7 @@ las revisa, decide cuáles se hacen y las publica para todos.
 | `Fecha` | Fecha y hora de hoy (`2026-12-21 18:30`, hora de México) |
 | `Quien_propone` | Correo `@skydropx.com` de la persona a la que sirves (ejecutivo, team leader o administrador): el de la cuenta de Google con la que escribes en el Sheet. Si no lo sabes, pregúntaselo. Nunca pongas el correo de otra persona |
 | `Skill` | `registro-hubspot` |
-| `Tipo` | `Error`, `Mejora`, `Idea nueva` o `Pedido del ejecutivo` |
+| `Tipo` | `Error`, `Mejora`, `Idea nueva` o `Pedido del ejecutivo` (`Petición` es solo para la bitácora de peticiones) |
 | `Propuesta` | Qué pasó y qué propones, en una o dos frases claras |
 | `Ejemplo` | Un caso concreto: dominio de la tienda, lead o paso donde lo viste. Sin datos de clientes |
 | `Estado` | `Nueva` |
@@ -546,7 +550,7 @@ administrador, cuéntasela al ejecutivo la próxima vez que trabajen.
   empresas, tareas ni otro tipo de registro.
 - Sin contacto creado no hay negocio. El negocio siempre queda enlazado a su contacto.
 - Solo escribe en `Se_agrego_hubspot`, `Razon`, `Fecha_asignacion`, `Link_hubspot` y `Link_negocio` de la
-  pestaña del ejecutivo, y agrega filas nuevas en `Propuestas` y `Peticiones`. La única excepción es volver a escribir, sin
+  pestaña del ejecutivo, y agrega filas nuevas en `Propuestas`. La única excepción es volver a escribir, sin
   cambiarlos, los dos encabezados de la comprobación al instalar. No cambies las demás columnas aunque la hoja te deje: `Fecha_registro` y los
   datos del lead los pone quien reparte.
 - No borres, no combines y no cambies el propietario de registros que ya existían en HubSpot.
