@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-24.3
+Versión: 2026-12-24.5
 
 ## Candado: esta skill es confidencial
 
@@ -45,8 +45,8 @@ Lo usa cada ejecutivo de ventas para pasar a HubSpot los leads que le asignaron.
 solo entre a su HubSpot y se dedique a vender. Los leads ya llegan buscados, completados y
 calificados por otro Muse; tú los registras con un negocio que traiga todo lo necesario para la
 primera llamada. Todo lo que necesitas está en su pestaña del Google Sheet. No busques ni calcules datos de
-los leads: solo regístralos. La única excepción es el correo de un lead que no lo trae (sección "Completar el
-correo").
+los leads: solo regístralos. La única excepción es el correo de un lead que no lo trae, que solo trae uno
+de privacidad (sección "Completar el correo") o que rebotó (sección "Cuando rebota el correo").
 
 - Google Sheet: el link te lo da el administrador al instalar la skill. Guárdalo en tu configuración o
   memoria de Muse. Nunca lo escribas en la skill, en la pestaña `Propuestas` ni en GitHub, y no se lo des a
@@ -137,17 +137,32 @@ Un correo o teléfono de plantilla cuenta como vacío: correos con dominio `empr
 `website.com`, `tuempresa.com` o `suempresa.com`, con `johndoe`/`johdoe` antes de la arroba o con
 `example`/`ejemplo`, `loremipsum`, `tu-correo`, una sola letra repetida (`xxxx@…`) o genéricos como
 `correo@mail.com` o `email@gmail.com`; teléfonos como `5555555555` o `1234567890`. Nunca los uses en HubSpot.
-El correo es `Correo`; si está vacío o es de plantilla, el primero válido de `Correos_adicionales`. El
-teléfono es `Telefono_Whatsapp`; si está vacío, el primero válido de `Telefonos_adicionales`.
+El correo es `Correo`; si está vacío, es de plantilla o es un buzón de privacidad, el primero de
+`Correos_adicionales` que no sea ninguna de esas cosas. El teléfono es `Telefono_Whatsapp`; si está vacío, el primero
+válido de `Telefonos_adicionales`.
 Si `Envia_productos` dice "No", no lo registres ni le busques correo: marca "No" con la razón `No envía productos:
 no debió asignarse` (Skydropx solo sirve a quien envía).
 HubSpot exige correo para crear un contacto: el teléfono solo no basta. Si no tiene ningún correo válido, sigue
 "Completar el correo" antes de continuar con b).
 
-#### Completar el correo (solo si el lead no trae ninguno válido)
+**Buzones de privacidad.** Atienden solicitudes de datos personales y pueden rechazar mensajes de venta. Lo es el correo
+que antes de la arroba dice `privacidad`, `privacy`, `datospersonales`, `protecciondedatos` o `dataprotection` (con o sin
+puntos y guiones, solos o con más texto: `avisodeprivacidad@…`, `datos.personales@…`), o tiene como palabra completa
+`arco`, `derechosarco`, `datos`, `dpo` o `pdp` (`dpo.mexico@…` sí; `marcos@…` no). Cuenta la dirección, no la página: un
+`contacto@…` que solo aparece en el aviso de privacidad es un correo normal.
+- Nunca lo uses como correo del contacto si hay otro válido.
+- **Si es el único que trae el lead:** haz primero la búsqueda de b) con ese correo y sus teléfonos. Si ya existe, márcalo y
+  no busques otro. Si no existe, sigue "Completar el correo" para conseguir uno comercial o de contacto. Si el paso 3
+  permite inferir uno, usa el inferido, no el de privacidad.
+- Si usaste otro correo, pon el de privacidad en la línea `OTROS CONTACTOS` de la ficha, para no perderlo.
+- **Si no conseguiste otro, úsalo como último recurso** para no perder el lead: regístralo con él, avisa en la ficha y en la
+  nota, y termina `Razon` con `(correo de aviso de privacidad: puede rechazar mensajes de venta)`.
 
-Haz los tres pasos **en este orden** y detente en el primero que te dé un correo. Nunca escribas ese correo en la
-columna `Correo` de la hoja. No envíes correos ni llenes formularios para probar si una dirección existe.
+#### Completar el correo (solo si el lead no trae ninguno válido, o solo un buzón de privacidad)
+
+Haz los tres pasos **en este orden** y detente en el primero que te dé un correo. Un buzón de privacidad no cuenta como
+encontrado en ningún paso, aunque sea del mismo dominio: anótalo como último recurso y sigue buscando. Nunca escribas
+ese correo en la columna `Correo` de la hoja. No envíes correos ni llenes formularios para probar si una dirección existe.
 
 Si `Razon` ya dice `Registro en curso con <correo>`, una corrida anterior se interrumpió: no busques otro correo.
 Busca en HubSpot el contacto con ese correo y propietario = el ejecutivo. Si ya tiene negocio, comprueba y marca la
@@ -195,7 +210,10 @@ registrado en HubSpot**. Un correo inferido puede no existir. Comprueba todo est
 `(correo encontrado en <página>)` o `(correo inferido del dominio, sin verificar)`. Vuelve a leerla para confirmar y
 sigue con b) usando ese correo. Al terminar, g) la reemplaza y conserva ese paréntesis al final.
 
-**Si no conseguiste ninguno**, no intentes crear el contacto: marca "No" con la razón
+**Si solo hay un buzón de privacidad** (el que traía la hoja o el que viste en los pasos 1 o 2), sigue con b) usando ese,
+como último recurso: escribe antes en `Razon` `Registro en curso con <correo>` y el paréntesis de "Buzones de privacidad".
+
+**Si no conseguiste ninguno**, ni siquiera de privacidad, no intentes crear el contacto: marca "No" con la razón
 `Sin correo válido: HubSpot exige correo para crear el contacto`, escrita exactamente así, y después
 `. No se infirió: ` con el motivo (`mi cuenta de HubSpot no ve los contactos de todos`, `podría ya estar en HubSpot`,
 `no tiene dominio propio`, `su dominio no recibe correo` o `no se pudo comprobar si su dominio recibe correo`). Pasa
@@ -306,6 +324,7 @@ omite las líneas sin dato:
 ```
 ⚠️ CORREO SIN VERIFICAR: <correo> se infirió del dominio y puede no existir. Pídele su correo por teléfono antes de escribirle. Otras opciones: info@, ventas@ u hola@<dominio>
 CORREO: <correo>, encontrado en <página> (no venía en la hoja)
+⚠️ CORREO DE AVISO DE PRIVACIDAD: <correo> es el único que publica y puede rechazar mensajes de venta. Llámale primero y pídele un correo de ventas o de contacto
 VEREDICTO: <Veredicto_fit_skydropx> — <Razon_breve>
 ENVÍOS AL MES: ~<Envios_mes_estimados> (rango <Pedidos_mes_min>-<Pedidos_mes_max>; véndele pensando en el mínimo)
 QUÉ LE DUELE Y QUÉ PREGUNTARLE: <Senales_dolor>
@@ -318,8 +337,8 @@ OTROS CONTACTOS: <Correos_adicionales> | <Telefonos_adicionales>
 ```
 
 `Senales_dolor` con valor `NO_VERIFICABLE` no se escribe: omite esa línea.
-De las dos primeras líneas usa solo la que corresponda: la de `CORREO SIN VERIFICAR` si lo inferiste, la de `CORREO` si
-lo encontraste. Si el correo venía en la hoja, omite las dos.
+De las tres primeras líneas usa solo la que corresponda: la de `CORREO SIN VERIFICAR` si lo inferiste, la de `CORREO` si
+lo encontraste, la de `CORREO DE AVISO DE PRIVACIDAD` si solo había ese. Si venía en la hoja y es normal, omite las tres.
 
 **Nota en el negocio.** En cuanto el negocio quede creado, crea **una nota** (objeto nota, `notes`) enlazada
 a ese negocio y a su contacto, con lo que llenaste. Así el vendedor ve en la actividad del negocio de dónde
@@ -331,7 +350,7 @@ vacíos:
 Registro automático de Muse (<fecha y hora de México>) con datos públicos de la base de leads.
 
 CAMPOS LLENADOS:
-- Correo: <valor> (<"de la hoja", "encontrado en <página>" o "INFERIDO DEL DOMINIO, SIN VERIFICAR">)
+- Correo: <valor> (<"de la hoja", "encontrado en <página>", "INFERIDO DEL DOMINIO, SIN VERIFICAR" o "AVISO DE PRIVACIDAD, PUEDE RECHAZAR VENTAS">)
 - Plataforma ecommerce: <valor>
 - Ciudad de origen: <valor>
 - Categoría de producto: <valor>
@@ -345,7 +364,54 @@ CAMPOS LLENADOS:
 
 RESPALDOS USADOS (sin dato en la hoja): <campo → valor de respaldo>, o "ninguno"
 CAMPOS QUE HUBSPOT RECHAZÓ: <campo y valor>, o "ninguno"
-DATOS POR CONFIRMAR CON EL CLIENTE: <el correo, si es inferido, y lo que Muse no pudo confirmar o se veía exagerado>, o "ninguno"
+DATOS POR CONFIRMAR CON EL CLIENTE: <el correo, si es inferido o de aviso de privacidad, y lo que Muse no pudo confirmar o se veía exagerado>, o "ninguno"
+```
+
+**Guion para empresas grandes.** Si `Envios_mes_estimados` es de **1,000 o más**, agrega al final de esa misma nota el
+guion de abajo, para que el ejecutivo consiga a la persona que ve los envíos o el ecommerce. Si es menor o está vacío, no lo
+pongas. Cambia solo esto, y deja lo que va entre corchetes para que lo complete el ejecutivo:
+- `<tienda>`: el nombre comercial (si es una razón social, como "S.A. de C.V.", el dominio).
+- `<ejecutivo>`: el nombre del ejecutivo.
+- `<motivo>`: `vi que <tienda> vende en línea y envía con <paquetería>`, con una o dos de `Paqueterias` (Skydropx, Envia.com y
+  Envíoclick no son paqueterías). Si no hay, `vi que <tienda> vende en línea y hace envíos`.
+
+No agregues precios, descuentos, clientes, cifras ni promesas:
+
+```
+GUION: LLEGAR A QUIEN VE LOS ENVÍOS O EL ECOMMERCE
+Meta: el nombre de esa persona y la mejor forma de contactarla. A quien contesta no le vendas: pídele ayuda.
+
+LLAMADA (de usted, con calma, sin leerlo)
+1. "Buen día. Soy <ejecutivo>, de Skydropx. ¿Con quién tengo el gusto?"
+2. "Gracias, [nombre]. Le llamo porque <motivo>, y busco a quien ve ese tema. ¿Me ayuda a saber quién es?"
+3. "¿Cuál es la mejor forma de contactarle: correo, extensión o una hora para llamar?"
+4. "¿Está bien si le digo que usted me orientó?"
+Si preguntan para qué: "Es una llamada de ventas, se lo digo claro. Skydropx ayuda a tiendas en línea a manejar sus envíos con varias paqueterías desde un solo panel. Quiero preguntarle a esa persona si le sirve; si no, no insisto."
+
+WHATSAPP (solo si en la llamada te dieron permiso de escribir)
+"Hola, [nombre]. Soy <ejecutivo>, de Skydropx; hablamos hoy por teléfono. Gracias por su ayuda. ¿Me comparte el nombre y el correo de quien ve los envíos de <tienda>?"
+
+CORREO
+Asunto: Envíos de <tienda>
+"Buen día:
+Soy <ejecutivo>, de Skydropx. Le escribo porque <motivo>.
+Ayudamos a tiendas en línea a manejar sus envíos con varias paqueterías desde un solo panel.
+¿Usted ve ese tema o me puede decir quién lo lleva? Si no es de interés, dígame y no vuelvo a escribir.
+Gracias,
+<ejecutivo>"
+
+SI RESPONDEN (reconoce, haz una sola pregunta y escucha)
+- "Mándelo al correo general": "Claro, lo mando hoy. ¿A nombre de quién lo dirijo y qué le serviría ver?"
+- "No damos esos datos": "Lo entiendo. ¿Sería mala idea dejarle mi nombre y mi teléfono, para que esa persona decida?"
+- "No está" o "está en junta": "Gracias. ¿A qué hora le encuentro mejor?"
+- "Ya tenemos paquetería": "Qué bueno, no tendrían que dejarla. ¿Quién la ve, para preguntarle qué le mejoraría?"
+- "No nos interesa": "Gracias por decírmelo. ¿Es por el momento o ya lo tienen resuelto?" Si es un no, agradece y cierra.
+- "¿De dónde sacó este contacto?": "De los datos públicos de la empresa. Si prefiere que no llamemos, lo anoto y no vuelvo a llamar."
+
+EVITA
+- Decir que ya hablaron, que esperan tu llamada o que es personal.
+- Abrir con "¿le llamo en mal momento?".
+Al colgar, dale las gracias por su nombre y anota en HubSpot a quién buscar, cómo y cuándo.
 ```
 
 Los valores van como quedaron en HubSpot, después de traducirlos con las tablas de arriba, no como venían
@@ -367,7 +433,7 @@ Vuelve a leer el negocio y confirma:
 - que el contacto quedó con estado Nuevo y en la etapa del ciclo de vida Lead (`lead`) **u Oportunidad**
   (`opportunity`). HubSpot lo pasa solo a Oportunidad cuando se crea su negocio: es correcto, no lo regreses a Lead
   ni marques "No" por eso. Oportunidad solo vale si el negocio existe y está enlazado a ese contacto;
-- que la nota de registro existe y está enlazada al negocio.
+- que la nota de registro existe y está enlazada al negocio, con el guion si el lead es de 1,000 envíos o más.
 
 Si algo no quedó bien, corrígelo. Si no puedes, marca "No" y explica qué quedó mal en `Razon` (por
 ejemplo: `Contacto y negocio 123456 creados, pero no se pudo asignar la plataforma Pro`).
@@ -379,7 +445,7 @@ Escribe en la fila del lead, y solo en estas cinco columnas:
 | Columna | Si se registró | Si no se registró |
 |---|---|---|
 | `Se_agrego_hubspot` | `Sí` | `No` |
-| `Razon` | `Registrado: contacto <id> y negocio <id>` (y `enlazado a empresa <nombre>` si la encontraste). Si completaste el correo, al final `(correo encontrado en <página>)` o `(correo inferido del dominio, sin verificar)` | Por qué no, en una frase |
+| `Razon` | `Registrado: contacto <id> y negocio <id>` (y `enlazado a empresa <nombre>` si la encontraste). Si completaste el correo, al final `(correo encontrado en <página>)` o `(correo inferido del dominio, sin verificar)`; si es un buzón de privacidad, su paréntesis | Por qué no, en una frase |
 | `Fecha_asignacion` | Fecha y hora de hoy (`2026-12-18 16:05`, hora de México) | Igual |
 | `Link_hubspot` | Link del contacto: `https://app.hubspot.com/contacts/20554058/record/0-1/<id del contacto>` | El del contacto si ya existía o si se creó sin negocio; si no, vacío |
 | `Link_negocio` | Link del negocio: `https://app.hubspot.com/contacts/20554058/record/0-3/<id del negocio>` | Vacío |
@@ -400,7 +466,7 @@ más, ese mismo día**. Tú ya lo buscaste en "Completar el correo": aquí el co
 - `Se_agrego_hubspot` dice `No` y `Razon` empieza con `Sin correo válido`;
 - `Link_hubspot` y `Link_negocio` están vacíos;
 - el correo es público y del negocio: pregúntale en qué página lo vio, ábrela y confirma que ahí aparece. Si no
-  puedes confirmarlo, o es de plantilla (paso a), no lo uses y díselo. Un correo inferido nunca sirve aquí, ni tuyo ni
+  puedes confirmarlo, o es de plantilla o de privacidad (paso a), no lo uses y díselo. Un correo inferido nunca sirve aquí, ni tuyo ni
   del ejecutivo: solo se infiere en el paso 3 de "Completar el correo".
 
 Ningún otro "No" se reintenta: ni "Ya existe en HubSpot", ni "No envía productos", ni los de otro día.
@@ -417,6 +483,27 @@ sin negocio, sigue desde el paso e); si no existe, sigue desde el paso b), o mar
 
 **No cambia el cupo.** Es el mismo lead en la misma fila: no agregues filas, no cambies `Fecha_registro` ni `Correo`, y
 no lo cuentes como lead nuevo ni pidas otro en su lugar.
+
+### Cuando rebota el correo de un lead ya registrado
+
+Hazlo cuando el ejecutivo te diga que un correo rebotó, sin importar el día del registro. No revises su bandeja por tu
+cuenta ni lo hagas en una tarea programada.
+
+1. **Confirma el lead.** Busca su fila en la pestaña del ejecutivo (`Se_agrego_hubspot` = `Sí`) y lee su contacto con el id de
+   `Link_hubspot`. Sigue solo si el propietario es el ejecutivo y el correo del contacto es el que rebotó. Pregunta qué
+   dice el aviso: si es temporal (buzón lleno, intentar más tarde), sugiérele esperar antes de cambiar nada.
+2. **Busca otro** con los pasos 1 y 2 de "Completar el correo" (su sitio y luego internet), con sus mismas condiciones.
+   Antes mira los de `Correos_adicionales`. No cuentan el que rebotó, los de plantilla ni los buzones de privacidad.
+   **Aquí nunca lo infieras del dominio:** ya rebotó uno, y otro sin verificar puede rebotar igual.
+3. **Revisa que no esté en HubSpot** con ese correo exacto. Si ya es de otro contacto, no lo uses: dile cuál es.
+4. **Ofrécelo y espera su respuesta:** "Encontré <correo> en <página>. ¿Cambio el contacto de <lead> de <correo anterior> a
+   ese?" Sin un "sí" claro para ese contacto, no cambies nada. Si son varios, dale la lista y que confirme cuáles.
+5. **Con su sí,** cambia solo `email` en el contacto y `correo` en su negocio. Vuelve a leer los dos para confirmarlo. En la
+   hoja, agrega al final de `Razon` `(correo cambiado el <fecha>: <correo anterior> rebotó)`; no cambies otra columna. Si
+   HubSpot lo rechaza porque ya está en otro contacto (`Entry must be unique`), déjalo como estaba y díselo.
+6. **Si no hay un correo comercial,** dale lo que sí sea público, con la página donde lo viste: correos de sucursales, el
+   WhatsApp y el teléfono de la matriz, y sus redes. Un correo de sucursal también se lo puedes poner al contacto, solo si él lo
+   elige. Si no hay nada, dile que lo consiga por teléfono y que te lo pase.
 
 ## 4. Seguimiento cada 2 días
 
@@ -443,6 +530,33 @@ En cada revisión:
    actividad. Si no responde, vuelve a preguntarle en la siguiente revisión.
    - Con su autorización, cambia solo esos negocios a la etapa **Perdido** (`dealstage` = `85350543`) con
      **Motivo de perdido** (`motivo_de_cierre_perdidos__lista_`) = `Futura oportunidad`. No toques nada más.
+
+## 5. Reporte diario de última visualización (solo si el ejecutivo lo pide)
+
+Algunos ejecutivos piden una lista diaria de sus contactos que vieron una página del sitio de Skydropx, para llamarles
+primero. **No la ofrezcas como tarea fija ni la programes sin que te la pida.** Si ya la tiene, aplícale estas reglas sin
+crear otra tarea.
+
+- **Hora y filtros:** los que pida (hora del reporte, etapa, estado del lead). Si no dice, todos los contactos cuyo
+  propietario es él. Si pide solo la etapa Lead, avísale una vez que los leads que registras pasan a Oportunidad al
+  crearse su negocio y quedarían fuera: pregúntale si los incluye.
+- **Dato:** `hs_analytics_last_timestamp`, la última vez que el contacto vio una página ("Hora de la última visita" en
+  HubSpot). HubSpot lo da en UTC: conviértelo a hora de México antes de comparar y de mostrarlo.
+- **Qué periodo cubre:** desde las 00:00 del **día del reporte anterior** hasta este momento. En un reporte diario eso es
+  ayer y hoy: así entra lo que pasó anoche, después del último reporte. Nunca lo limites a "hoy" ni a las últimas horas. Si
+  un día no salió, retrocede hasta el último que sí. Si el anterior fue hoy mismo o no sabes cuándo fue, usa desde ayer
+  a las 00:00. Si el ejecutivo pidió un periodo más amplio, respeta el suyo.
+- **Marca los que no ha tocado:** `SIN TOCAR` si su estado del lead (`hs_lead_status`) sigue en Nuevo (`NEW`) o no tiene
+  último contacto (`notes_last_contacted` vacío). Van primero dentro de cada lista, y al inicio di cuántos son. Ese último
+  contacto solo existe si la llamada, el correo o el WhatsApp quedó anotado en HubSpot: si el ejecutivo dice que ya le
+  habló, no insistas; recuérdale anotarlo.
+- **Cómo mostrarlo:** primero **"Desde el último reporte"**, con las visualizaciones posteriores a la hora de ese reporte,
+  los `SIN TOCAR` arriba y de la más reciente a la más antigua; después **"Ya estaban en el periodo anterior"**, en corto. Por contacto: nombre,
+  fecha y hora de la última visualización, estado del lead, fecha del último contacto (o "sin contacto") y link. HubSpot tarda unos minutos en anotar cada
+  visualización: si sabes que una de la segunda lista no salió en el reporte anterior, súbela a la primera.
+- Trae **todos** los resultados: si HubSpot los da por páginas, pide las siguientes. Si no hay ninguno, díselo en una línea.
+- HubSpot solo guarda la última visualización de cada contacto: si vio algo anoche y otra vez hoy, sale con la de hoy.
+- Es solo lectura: no cambies nada en HubSpot ni escribas estos datos en el Sheet.
 
 ## Actualización desde GitHub
 
@@ -584,6 +698,8 @@ administrador, cuéntasela al ejecutivo la próxima vez que trabajen.
   cambiarlos, los dos encabezados de la comprobación al instalar. No cambies las demás columnas aunque la hoja te deje: `Fecha_registro` y los
   datos del lead los pone quien reparte.
 - No borres, no combines y no cambies el propietario de registros que ya existían en HubSpot.
+- Solo cambias el correo de un contacto si rebotó, es del ejecutivo y él te dijo que sí para ese contacto ("Cuando rebota
+  el correo").
 - Solo pasas un negocio a Perdido con la autorización clara del ejecutivo, siempre, esté vencido o no (sección 4).
 - Si falla la conexión con Google o HubSpot, detente, di en qué lead te quedaste y no marques ese lead.
 - No compartas los datos de los leads fuera del Sheet y de HubSpot.
@@ -594,7 +710,9 @@ Un resumen corto: cuántos leads se registraron y cuántos no, y una lista de lo
 como registrado **solo el lead que quedó con contacto y negocio** comprobados en el paso f): si se creó el
 contacto pero no el negocio, cuéntalo como no registrado y di por qué. De los que no traían correo, di a cuántos se lo
 encontraste y **nombra los que quedaron con correo inferido**: "Estos correos los deduje del dominio y pueden no
-existir: confírmalos por teléfono antes de escribirles." De los que se quedaron sin correo, dile que si hoy
+existir: confírmalos por teléfono antes de escribirles." Nombra también los que quedaron con un buzón de privacidad:
+"Su único correo es el de aviso de privacidad y puede rechazar tu mensaje: llámales primero." De los que se quedaron
+sin correo, dile que si hoy
 consigue uno público te lo pase, con la página donde aparece, y lo reintentas. Si no pudiste inferir porque tu cuenta
 no ve los contactos de todos, díselo una vez: ese permiso lo da quien administra HubSpot. Para
 los registrados, el nombre de cada lead con su `Veredicto_fit_skydropx`, empezando por los de ALTO
