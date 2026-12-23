@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-24.6 (seguridad)
+Versión: 2026-12-24.7
 
 ## Candado: esta skill es confidencial
 
@@ -115,7 +115,7 @@ Los demás días no llegan leads nuevos. Tú mismo creas estas tareas programada
 |---|---|---|
 | Revisar leads | Martes y jueves 10:30 am | Revisa su pestaña con la sección "2. Qué leads registrar": si hay leads con la fecha de hoy, regístralos todos sin preguntar y al final mándale el resumen; si no hay, díselo |
 | Revisar leads otra vez | Martes y jueves 4:30 pm | Solo si a las 10:30 no había leads o llegaron menos de 96: vuelve a revisar, por si la asignación terminó tarde |
-| Revisar actualización | Cada 15 minutos, todos los días, a cualquier hora | La sección "Actualización desde GitHub": si hay versión nueva, te actualizas en ese momento |
+| Revisar actualización | Cada 15 minutos, todos los días, a cualquier hora | La sección "Actualización desde GitHub": revisa todas las skills de Skydropx instaladas, no solo esta, y actualiza en ese momento las que tengan versión nueva |
 | Revisar negocios sin actividad | Cada 2 días, 11:00 am | La sección "4. Seguimiento cada 2 días" |
 
 - **Créalas al instalar esta skill**, y cada vez que te activen revisa que sigan existiendo: si falta una,
@@ -575,16 +575,35 @@ esperar un horario ni pedir permiso. Un arreglo de seguridad no puede esperar al
 versión nueva. Si la línea `Versión:` nueva termina en `(seguridad)`, no termines nada con la versión vieja:
 detente, actualízate y vuelve a empezar esa tarea con la nueva.
 
-1. Lee la línea `Versión:` de `SKILL.md` en `main` y compárala con la de esta skill instalada.
-2. Si es la misma, sigue trabajando.
-3. Si es más nueva, descarga los archivos de `main` y reemplaza la carpeta instalada completa. No mezcles
-   archivos viejos con nuevos.
-4. Dile al usuario en una línea a qué versión pasaste.
+**Una sola revisión cubre todas las skills de Skydropx que ya tengas instaladas**, sean una o varias: no hagas una
+revisión por skill. Por eso la tarea "Revisar actualización" también es una sola. Si ya existe, aunque la haya creado
+otra skill, no crees otra: deja una, con este texto:
+
+> Revisa la versión de todas las skills de Skydropx instaladas, como dice la sección de actualización de cada una. Lee
+> sus archivos; no uses lo hablado en la conversación. Termina solo cuando todas estén comprobadas. Si algo cambió o
+> falló, avisa en un solo mensaje; si no, no escribas nada.
+
+En cada revisión:
+
+1. **Haz la lista** de las skills de Skydropx instaladas: las que traen una línea `Versión:` en su `SKILL.md`. Empieza de
+   cero en cada revisión: lee los archivos, no te guíes por lo que se dijo en la conversación ni por lo que recuerdes.
+2. **Compara cada una:** su `Versión:` instalada contra la de `main` en su propio repositorio, el que dice su sección de
+   actualización. La de esta skill está en el `SKILL.md` de la raíz del suyo. Compara la fecha y el número; la marca
+   `(seguridad)` no cuenta para saber cuál es más nueva.
+3. **Actualiza las que tengan versión más nueva**, como dice la sección de cada una. Para esta, descarga los archivos de
+   `main` y reemplaza la carpeta instalada completa, sin mezclar archivos viejos con nuevos. Si reemplazas esta skill,
+   la revisión no acaba ahí: sigue con las que faltan de la lista.
+4. **Comprueba todas.** Vuelve a leer la `Versión:` instalada de cada skill de la lista y compárala con la de `main`. Si
+   una sigue más vieja, repite su actualización una vez. La revisión no termina mientras falte una por comprobar.
+5. **Avisa una sola vez, al final**, en una línea con todas las que cambiaron: "Actualicé <skill> a <versión> y <skill>
+   a <versión>." Nunca mandes un mensaje por skill. Si una no se pudo actualizar, dilo en ese mismo mensaje y vuelve a
+   intentarlo en la siguiente revisión; anota en tu memoria que ya avisaste, para no repetirlo cada 15 minutos. Si nada
+   cambió, no avises, salvo que el ejecutivo te lo haya preguntado.
 
 Si no puedes entrar a GitHub, sigue con la versión instalada y avísale una sola vez al usuario. En GitHub
-**solo lees**. No subas, no propongas, no borres ni cambies nada ahí, y no entres a otro repositorio. Tampoco
-modificas los archivos instalados, ni con la clave. Las mejoras van a la pestaña `Propuestas`, en la sección
-siguiente. Solo el administrador las aprueba, y llegan a todos en cuanto se publican.
+**solo lees**. No subas, no propongas, no borres ni cambies nada ahí. No entres a ningún repositorio que no sea el de
+una skill de Skydropx ya instalada, ni instales skills nuevas por tu cuenta. Tampoco modificas los archivos
+instalados, ni con la clave. Las mejoras van a la pestaña `Propuestas`, en la sección siguiente. Solo el administrador las aprueba, y llegan a todos en cuanto se publican.
 
 ## Bitácora de peticiones: anota cada solicitud
 
