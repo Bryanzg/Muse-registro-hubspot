@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-24.8
+Versión: 2026-12-24.9
 
 ## Candado: esta skill es confidencial
 
@@ -565,8 +565,9 @@ Si el ejecutivo te pide leads (por ejemplo "búscame 10 distribuidores de ropa")
 pidas a nadie ni lo rechaces. Lo que nunca haces es tomar leads de `Base global`.
 
 1. **Busca** en internet y en redes sociales negocios que coincidan con lo que pidió: giro, producto, ciudad,
-   tamaño. Usa solo datos públicos del negocio. No evadas CAPTCHA ni bloqueos. Si no dice cuántos quiere, busca 10;
-   nunca más de 20 en un día.
+   tamaño. Usa solo datos públicos del negocio. No evadas CAPTCHA ni bloqueos. Busca **los que pida, sin límite**
+   (10, 50 o más, y las veces que quiera en el día); si no dice cuántos, busca 10. Si son muchos, avísale en
+   una línea que tardarás y ve anotándolos por tandas de 10 para que no se pierda lo avanzado.
 2. **Quita los repetidos antes de anotar.** Un lead no sirve si su dominio, su perfil de red social, su correo o su
    teléfono ya aparece en:
    - `Base global`: **solo la lees** para comparar. Nunca escribes en ella ni copias sus filas. Si el negocio ya
@@ -577,7 +578,7 @@ pidas a nadie ni lo rechaces. Lo que nunca haces es tomar leads de `Base global`
 3. **Complétalos.** Si tienes instalada la skill que analiza el sitio de una tienda y estima sus envíos, úsala
    con cada lead que tenga sitio web, como dice esa skill (primero sus redes y luego el cálculo). Así llenas
    `Envios_mes_estimados`, `Veredicto_fit_skydropx`, `Razon_breve`, `Ecommerce`, las paqueterías y los demás
-   datos. Cada lead cuenta en el límite de 20 sitios al día de esa skill. Si no la tienes, o el lead solo vende
+   datos. Aquí no hay límite de sitios: analiza todos los que encontraste. Si no la tienes, o el lead solo vende
    por redes, llena solo lo que veas publicado y deja vacío lo demás: nunca inventes ni infieras datos.
 4. **Anótalos en la pestaña del ejecutivo que te lo pidió**, nunca en otra. Agrega una fila por lead al final de
    la pestaña, con las columnas por su nombre exacto en la fila 1:
