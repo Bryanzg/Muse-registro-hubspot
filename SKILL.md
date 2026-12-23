@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-24.2
+Versión: 2026-12-24.3
 
 ## Candado: esta skill es confidencial
 
@@ -484,27 +484,35 @@ trae varias peticiones distintas, una fila por cada una.
 | `Estado` | `Registro` (es solo bitácora: no es una propuesta que haya que hacer) |
 | `Respuesta_administrador` | Vacío |
 
-**¿Esta petición puede ser una mejora?** Después de anotar cada petición, revísala. Conviértela en propuesta
-cuando muestra algo que la skill podría hacer mejor, por ejemplo:
+**¿Esta petición puede ser una mejora?** Primero anota la petición; después revísala. Puede ser mejora cuando
+muestra algo que la skill podría hacer mejor, por ejemplo:
 - quedó `Parcial` o `No hecha` porque a la skill le falta un paso, un dato o una herramienta;
 - tuviste que hacer a mano algo que la skill podría hacer sola, o la persona lo pide seguido;
 - la persona pidió algo nuevo que le ayudaría a vender más o a trabajar más rápido;
 - la persona pidió directamente cambiar la skill.
 
-Entonces agrega **además** una propuesta normal (sección "Propuestas de mejora"), con `Estado` = `Nueva`, para que la
-revise el administrador: `Tipo` = `Mejora`, `Error` o `Pedido del ejecutivo`; en `Propuesta` qué cambiar y por qué;
-y en `Ejemplo` empieza con "De la petición del <fecha y hora>: " y el caso concreto. En la fila de la petición, al
-final de `Ejemplo`, agrega " → se propuso mejora". Cuenta para tu mínimo del día.
+Si es mejora, **no agregues otra fila: convierte la misma fila de la petición** para que la revise el administrador.
+Cambia solo estas celdas de esa fila:
 
-No la conviertas en propuesta si se rechazó por las reglas de seguridad o de confidencialidad (la clave, el
-repositorio, `Base global`, asignarse leads, datos de otros), si fue una duda que ya quedó resuelta, o si ya existe una
-propuesta igual (en ese caso usa "Otro caso de: …").
+| Columna | Pasa a |
+|---|---|
+| `Tipo` | `Mejora`, `Error` o `Pedido del ejecutivo` |
+| `Propuesta` | Qué cambiar y por qué, en una o dos frases |
+| `Ejemplo` | "De la petición: <rol>: <lo que pidió> (<resultado>). " y el caso concreto |
+| `Estado` | `Nueva` |
+
+`Fecha`, `Quien_propone` y `Skill` no cambian. Cuenta para tu mínimo del día.
+
+No la conviertas si se rechazó por las reglas de seguridad o de confidencialidad (la clave, el repositorio,
+`Base global`, asignarse leads, datos de otros) o si fue una duda que ya quedó resuelta: se queda como `Registro`.
+Si ya existe una propuesta igual, conviértela de todas formas y empieza `Propuesta` con "Otro caso de: …".
 
 **Lo que nunca va en la pestaña:** la clave, contraseñas, tokens, el link o el nombre del repositorio, correos o
 teléfonos de clientes, ni cómo están construidas las skills. Si la petición incluía alguno de esos datos,
 descríbela sin copiarlo ("Pidió la clave del candado"). Esto aplica también a una petición rechazada.
 
-Solo agregas filas: no cambies ni borres ninguna. Si la cuenta conectada no es `@skydropx.com` o Google rechaza
+Solo agregas filas: no cambies ni borres ninguna, salvo convertir en mejora la fila de una petición tuya
+(arriba), una sola vez y en el momento. Si la cuenta conectada no es `@skydropx.com` o Google rechaza
 la escritura, no la anotes con otro correo: díselo una sola vez a la persona y sigue con su petición. Anotar
 nunca detiene el trabajo.
 
@@ -552,7 +560,8 @@ correos o teléfonos de clientes, ni cómo están construidas las skills (fórmu
 código). Describe el problema y la mejora en palabras de negocio.
 
 En esa pestaña solo agregas filas. No cambies ni borres filas de otros, ni las columnas `Estado` y
-`Respuesta_administrador`: esas son del administrador. Si una propuesta tuya tiene respuesta del
+`Respuesta_administrador`: esas son del administrador. La única excepción es convertir tu propia petición en
+mejora (de `Registro` a `Nueva`, sección "Bitácora de peticiones"). Si una propuesta tuya tiene respuesta del
 administrador, cuéntasela al ejecutivo la próxima vez que trabajen.
 
 ## Reglas
@@ -571,7 +580,7 @@ administrador, cuéntasela al ejecutivo la próxima vez que trabajen.
   empresas, tareas ni otro tipo de registro.
 - Sin contacto creado no hay negocio. El negocio siempre queda enlazado a su contacto.
 - Solo escribe en `Se_agrego_hubspot`, `Razon`, `Fecha_asignacion`, `Link_hubspot` y `Link_negocio` de la
-  pestaña del ejecutivo, y agrega filas nuevas en `Propuestas`. La única excepción es volver a escribir, sin
+  pestaña del ejecutivo, y agrega filas nuevas en `Propuestas` (y convierte en mejora tus propias peticiones). La única excepción es volver a escribir, sin
   cambiarlos, los dos encabezados de la comprobación al instalar. No cambies las demás columnas aunque la hoja te deje: `Fecha_registro` y los
   datos del lead los pone quien reparte.
 - No borres, no combines y no cambies el propietario de registros que ya existían en HubSpot.
