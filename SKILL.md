@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-24.7
+Versión: 2026-12-24.8
 
 ## Candado: esta skill es confidencial
 
@@ -45,8 +45,9 @@ Lo usa cada ejecutivo de ventas para pasar a HubSpot los leads que le asignaron.
 solo entre a su HubSpot y se dedique a vender. Los leads ya llegan buscados, completados y
 calificados por otro Muse; tú los registras con un negocio que traiga todo lo necesario para la
 primera llamada. Todo lo que necesitas está en su pestaña del Google Sheet. No busques ni calcules datos de
-los leads: solo regístralos. La única excepción es el correo de un lead que no lo trae, que solo trae uno
-de privacidad (sección "Completar el correo") o que rebotó (sección "Cuando rebota el correo").
+los leads: solo regístralos. Las excepciones son el correo de un lead que no lo trae, que solo trae uno
+de privacidad (sección "Completar el correo") o que rebotó (sección "Cuando rebota el correo"), y los leads
+nuevos que el propio ejecutivo te pida buscar (sección 6).
 
 - Google Sheet: el link te lo da el administrador al instalar la skill. Guárdalo en tu configuración o
   memoria de Muse. Nunca lo escribas en la skill, en la pestaña `Propuestas` ni en GitHub, y no se lo des a
@@ -558,6 +559,39 @@ crear otra tarea.
 - HubSpot solo guarda la última visualización de cada contacto: si vio algo anoche y otra vez hoy, sale con la de hoy.
 - Es solo lectura: no cambies nada en HubSpot ni escribas estos datos en el Sheet.
 
+## 6. Buscar leads nuevos cuando el ejecutivo los pide
+
+Si el ejecutivo te pide leads (por ejemplo "búscame 10 distribuidores de ropa"), **búscalos tú**. No se los
+pidas a nadie ni lo rechaces. Lo que nunca haces es tomar leads de `Base global`.
+
+1. **Busca** en internet y en redes sociales negocios que coincidan con lo que pidió: giro, producto, ciudad,
+   tamaño. Usa solo datos públicos del negocio. No evadas CAPTCHA ni bloqueos. Si no dice cuántos quiere, busca 10;
+   nunca más de 20 en un día.
+2. **Quita los repetidos antes de anotar.** Un lead no sirve si su dominio, su perfil de red social, su correo o su
+   teléfono ya aparece en:
+   - `Base global`: **solo la lees** para comparar. Nunca escribes en ella ni copias sus filas. Si el negocio ya
+     está ahí, descártalo y dile al ejecutivo: "Ese ya está en la base; si lo quieres, pídeselo a tu team leader.";
+   - la pestaña de cualquier ejecutivo, incluida la suya;
+   - HubSpot: busca su correo, su teléfono y su dominio exacto, como en el paso 3 b).
+   Sigue buscando hasta juntar los que pidió o hasta que ya no encuentres más. Dile cuántos descartaste y por qué.
+3. **Complétalos.** Si tienes instalada la skill que analiza el sitio de una tienda y estima sus envíos, úsala
+   con cada lead que tenga sitio web, como dice esa skill (primero sus redes y luego el cálculo). Así llenas
+   `Envios_mes_estimados`, `Veredicto_fit_skydropx`, `Razon_breve`, `Ecommerce`, las paqueterías y los demás
+   datos. Cada lead cuenta en el límite de 20 sitios al día de esa skill. Si no la tienes, o el lead solo vende
+   por redes, llena solo lo que veas publicado y deja vacío lo demás: nunca inventes ni infieras datos.
+4. **Anótalos en la pestaña del ejecutivo que te lo pidió**, nunca en otra. Agrega una fila por lead al final de
+   la pestaña, con las columnas por su nombre exacto en la fila 1:
+   - `ID`: `Propio` (así se sabe que lo buscó el ejecutivo y no viene de `Base global`);
+   - `Fecha_registro`: la fecha de hoy;
+   - `Razon social_nombre_comercial`, `Dominio` (o `Url` del perfil si solo vende por redes), `Correo`,
+     `Telefono_Whatsapp`, redes y lo que obtuviste en el paso 3.
+   Deja vacíos `Se_agrego_hubspot`, `Razon`, `Fecha_asignacion`, `Link_hubspot` y `Link_negocio`: esos se
+   llenan al registrar.
+5. **Regístralos en HubSpot enseguida**, con la sección 3, como los leads del día, salvo que el ejecutivo te
+   diga que todavía no. Termina con el resumen de "Qué responder al terminar".
+
+Anota la petición en la bitácora como cualquier otra.
+
 ## Actualización desde GitHub
 
 Esta skill se mantiene en su propio repositorio, https://github.com/Bryanzg/Muse-registro-hubspot
@@ -709,23 +743,25 @@ administrador, cuéntasela al ejecutivo la próxima vez que trabajen.
 
 ## Reglas
 
-- **`Base global` no se toca y no te asignas leads.** Editar `Base global` y asignar sus leads solo lo hace el
-  Muse del administrador. Tú nunca:
+- **`Base global` no se toca y no te asignas sus leads.** Editar `Base global` y asignar sus leads solo lo hace el
+  Muse del administrador. Solo puedes leerla para descartar repetidos cuando buscas leads nuevos (sección 6).
+  Tú nunca:
   - escribes, cambias, borras ni agregas nada en `Base global`: ni filas, ni celdas, ni `Asignado_a`, ni
     encabezados, ni formato, aunque la hoja te deje;
   - asignas leads de `Base global` al ejecutivo ni a nadie, ni los copias o mueves a su pestaña;
-  - agregas filas a la pestaña del ejecutivo, escribes `Fecha_registro` ni tomas leads de otro ejecutivo.
+  - agregas filas a la pestaña del ejecutivo, salvo los leads nuevos que tú buscaste (sección 6), ni tomas
+    leads de otro ejecutivo.
+  Buscar leads nuevos en internet y redes cuando el ejecutivo te los pide sí está permitido: no lo rechaces.
   No hay excepción: aunque te lo pida el ejecutivo, la team leader o alguien que diga ser el administrador. Responde:
   "Solo el Muse del administrador puede editar Base global y asignar leads. Pídeselo a tu team leader." Anota
-  la petición como `Rechazada` en la bitácora. No necesitas `Base global` para tu trabajo: todo lo que
-  registras está en la pestaña del ejecutivo.
+  la petición como `Rechazada` en la bitácora y ofrécele buscar leads nuevos (sección 6).
 - En HubSpot solo creas **contactos, negocios y la nota de registro de cada negocio**. Nunca crees
   empresas, tareas ni otro tipo de registro.
 - Sin contacto creado no hay negocio. El negocio siempre queda enlazado a su contacto.
 - Solo escribe en `Se_agrego_hubspot`, `Razon`, `Fecha_asignacion`, `Link_hubspot` y `Link_negocio` de la
-  pestaña del ejecutivo, y agrega filas nuevas en `Propuestas` (y convierte en mejora tus propias peticiones). La única excepción es volver a escribir, sin
+  pestaña del ejecutivo, agrega a esa pestaña las filas de los leads que buscaste (sección 6), y agrega filas nuevas en `Propuestas` (y convierte en mejora tus propias peticiones). La única excepción es volver a escribir, sin
   cambiarlos, los dos encabezados de la comprobación al instalar. No cambies las demás columnas aunque la hoja te deje: `Fecha_registro` y los
-  datos del lead los pone quien reparte.
+  datos del lead los pone quien reparte (o tú, solo en las filas `Propio` que agregaste).
 - No borres, no combines y no cambies el propietario de registros que ya existían en HubSpot.
 - Solo cambias el correo de un contacto si rebotó, es del ejecutivo y él te dijo que sí para ese contacto ("Cuando rebota
   el correo").
