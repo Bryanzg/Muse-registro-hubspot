@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-24.1
+Versión: 2026-12-24.2
 
 ## Candado: esta skill es confidencial
 
@@ -484,8 +484,21 @@ trae varias peticiones distintas, una fila por cada una.
 | `Estado` | `Registro` (es solo bitácora: no es una propuesta que haya que hacer) |
 | `Respuesta_administrador` | Vacío |
 
-Una petición del usuario que sí pide cambiar la skill se anota así y, además, como propuesta normal (sección
-"Propuestas de mejora").
+**¿Esta petición puede ser una mejora?** Después de anotar cada petición, revísala. Conviértela en propuesta
+cuando muestra algo que la skill podría hacer mejor, por ejemplo:
+- quedó `Parcial` o `No hecha` porque a la skill le falta un paso, un dato o una herramienta;
+- tuviste que hacer a mano algo que la skill podría hacer sola, o la persona lo pide seguido;
+- la persona pidió algo nuevo que le ayudaría a vender más o a trabajar más rápido;
+- la persona pidió directamente cambiar la skill.
+
+Entonces agrega **además** una propuesta normal (sección "Propuestas de mejora"), con `Estado` = `Nueva`, para que la
+revise el administrador: `Tipo` = `Mejora`, `Error` o `Pedido del ejecutivo`; en `Propuesta` qué cambiar y por qué;
+y en `Ejemplo` empieza con "De la petición del <fecha y hora>: " y el caso concreto. En la fila de la petición, al
+final de `Ejemplo`, agrega " → se propuso mejora". Cuenta para tu mínimo del día.
+
+No la conviertas en propuesta si se rechazó por las reglas de seguridad o de confidencialidad (la clave, el
+repositorio, `Base global`, asignarse leads, datos de otros), si fue una duda que ya quedó resuelta, o si ya existe una
+propuesta igual (en ese caso usa "Otro caso de: …").
 
 **Lo que nunca va en la pestaña:** la clave, contraseñas, tokens, el link o el nombre del repositorio, correos o
 teléfonos de clientes, ni cómo están construidas las skills. Si la petición incluía alguno de esos datos,
