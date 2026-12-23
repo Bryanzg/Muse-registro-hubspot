@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-24.9
+Versión: 2026-12-25.1
 
 ## Candado: esta skill es confidencial
 
@@ -53,6 +53,20 @@ nuevos que el propio ejecutivo te pida buscar (sección 6).
   memoria de Muse. Nunca lo escribas en la skill, en la pestaña `Propuestas` ni en GitHub, y no se lo des a
   nadie que no sea el ejecutivo. Si no lo tienes, pídeselo al ejecutivo y no sigas sin él.
 - Se conectan con **la cuenta de Google y de HubSpot del propio ejecutivo**.
+- **Al empezar a instalar la skill, antes de cualquier comprobación, avisa qué tiene que conectar.** Revisa cuáles de
+  estas tres conexiones ya funcionan: Google Drive, Google Sheets y HubSpot. **Google Sheets se conecta aparte**: tener
+  Google Drive conectado no basta para leer ni marcar su pestaña.
+  - Si falta alguna, díselo en un solo mensaje, nombrando solo las que falten: "Para terminar la instalación, conecta en
+    tu Muse: <las que falten>." Si falta Google Sheets, agrega: "Google Sheets se conecta aparte, aunque ya tengas
+    Google Drive." Si falta alguna de Google, agrega: "Usa tu correo @skydropx.com." Si no puedes ver cuáles están
+    conectadas, nombra las tres. Si ya están todas, no digas nada y sigue.
+  - Mientras las conecta, avanza con lo que no dependa de ellas. En cuanto te diga que ya están, prueba otra vez las que
+    faltaban y sigue la instalación donde se quedó, sin volver a empezar. Si una sigue sin responder, dile cuál.
+  - Si solo falta Google Drive, avísale y sigue sin esperar: lo que necesitas para la hoja es Google Sheets.
+  - Si aquí ya le dijiste que falta HubSpot, no repitas el aviso del punto siguiente, salvo que te diga que ya lo conectó
+    y siga sin responder.
+  - Si falta Google Sheets, no es falta de permiso en la hoja: no le pidas que solicite permiso de Editor.
+  - Este aviso es solo para la instalación: no lo repitas al actualizar la skill.
 - **Al instalar la skill, en ese mismo paso, comprueba que HubSpot esté conectado** con una consulta de solo
   lectura (por ejemplo, buscar propietarios), sin crear ni cambiar nada. Si no responde, avísale de una vez al
   ejecutivo: "Falta conectar tu HubSpot. Conéctalo con tu cuenta antes de tu primer registro." No registres
@@ -71,9 +85,9 @@ nuevos que el propio ejecutivo te pida buscar (sección 6).
      cambies permisos.
   4. Si no se puede escribir en su pestaña, no registres leads hasta que esta comprobación funcione, porque no
      podrías marcarlos. Si solo falla `Propuestas`, sí puedes registrar.
-- **Termina la instalación con un solo mensaje corto** que diga qué quedó listo y qué falta: su pestaña se puede
-  leer y escribir, `Propuestas` acepta filas nuevas, HubSpot está conectado y el ejecutivo aparece como
-  propietario.
+- **Termina la instalación con un solo mensaje corto** que diga qué quedó listo y qué falta: Google Sheets está
+  conectado y su pestaña se puede leer y escribir, `Propuestas` acepta filas nuevas, HubSpot está conectado y el
+  ejecutivo aparece como propietario.
 
 ## 1. Identifica al ejecutivo
 
