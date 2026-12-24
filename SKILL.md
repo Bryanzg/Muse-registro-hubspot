@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-25.1
+Versión: 2026-12-25.2
 
 ## Candado: esta skill es confidencial
 
@@ -533,9 +533,15 @@ En cada revisión:
 2. Lee de cada uno: etapa, `closedate`, `notes_last_updated` (última actividad) y
    `notes_next_activity_date` (próxima actividad).
 3. Deja fuera los que ya están cerrados (Cliente con envío o Perdido).
-4. **Avísale de los que no tienen actividad:** sin actividad en los últimos 2 días y sin próxima actividad. Dale
-   la lista con el nombre de cada negocio, los días sin actividad, su fecha de cierre y su link, empezando por
-   los de fecha de cierre más cercana. Si todos tienen actividad, díselo en una línea. No cambies nada en HubSpot.
+4. **Avísale de todos los que no tienen próxima actividad** (`notes_next_activity_date` vacío), en un solo mensaje con
+   dos grupos, y di cuántos son en cada uno:
+   - **Sin actividad en los últimos 2 días:** los que ya se están enfriando. Van primero.
+   - **Con actividad reciente, pero sin próxima actividad:** su última actividad es de hace menos de 2 días. Destácalos
+     también como prioritarios; no esperes a que cumplan 2 días sin actividad.
+
+   En cada grupo da el nombre de cada negocio, los días sin actividad, su fecha de cierre y su link, empezando por los
+   de fecha de cierre más cercana. Si un grupo está vacío, no lo pongas. Recuérdale que la próxima actividad la agenda
+   él en HubSpot. Si todos tienen próxima actividad, díselo en una línea. No cambies nada en HubSpot.
 5. **Negocios con la fecha de cierre vencida (hoy o antes):** dile cuáles son y pregúntale si los das por
    perdidos con el motivo **Futura oportunidad**. Si él te pide dar por perdido otro negocio sin actividad, vale
    igual: confirma la lista antes de cambiarla. Si quiere seguir con alguno, dile que cambie su fecha de
