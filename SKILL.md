@@ -1,11 +1,11 @@
 ---
 name: registro-hubspot
-description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de Skydropx desde su pestaña del Google Sheet de leads, crea su negocio en el pipeline MX Ventas, marca en la hoja cuáles se registraron y por qué, y le recuerda cada 2 días darles seguimiento hasta la fecha de cierre. Úsalo cuando un ejecutivo pida registrar, subir o dar de alta sus leads del día en HubSpot, crear los negocios de sus leads, o revisar el seguimiento de esos negocios.
+description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de Skydropx desde su pestaña del Google Sheet de leads, crea su negocio en el pipeline MX Ventas, marca en la hoja cuáles se registraron y por qué, y le recuerda cada 2 días darles seguimiento hasta la fecha de cierre. Úsalo cuando un ejecutivo pida registrar, subir o dar de alta sus leads del día en HubSpot, crear los negocios de sus leads, revisar el seguimiento de esos negocios, o recordarle en un día y hora los que no ha tocado.
 ---
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-25.2
+Versión: 2026-12-25.3
 
 ## Candado: esta skill es confidencial
 
@@ -134,7 +134,8 @@ Los demás días no llegan leads nuevos. Tú mismo creas estas tareas programada
 | Revisar negocios sin actividad | Cada 2 días, 11:00 am | La sección "4. Seguimiento cada 2 días" |
 
 - **Créalas al instalar esta skill**, y cada vez que te activen revisa que sigan existiendo: si falta una,
-  vuelve a crearla. Nunca crees una tarea repetida; si hay dos iguales, deja una.
+  vuelve a crearla. Nunca crees una tarea repetida; si hay dos iguales, deja una. Los recordatorios que el ejecutivo
+  te pidió para un día y hora (sección 4) no son repetidos: no los borres, ni los vuelvas a crear cuando ya salieron.
 - Si no puedes crear tareas programadas, díselo al ejecutivo una sola vez, con la tabla de arriba, y haz estas
   revisiones cuando te hable.
 - Un martes o jueves sin leads a las 4:30 pm no es un error tuyo: díselo al ejecutivo en una línea para que
@@ -551,6 +552,32 @@ En cada revisión:
    actividad. Si no responde, vuelve a preguntarle en la siguiente revisión.
    - Con su autorización, cambia solo esos negocios a la etapa **Perdido** (`dealstage` = `85350543`) con
      **Motivo de perdido** (`motivo_de_cierre_perdidos__lista_`) = `Futura oportunidad`. No toques nada más.
+
+### Recordatorio en el día y la hora que pida el ejecutivo
+
+El ejecutivo puede pedirte que un día y a una hora le recuerdes lo que no ha tocado, por ejemplo "el lunes a las 10".
+Es **además** del seguimiento cada 2 días: no lo reemplaza, no lo mueve ni lo pausa. No lo programes sin que te lo pida.
+
+**Al pedírtelo:**
+1. Entiende el día y la hora en hora de México. "El lunes" es el próximo lunes. Si no dice la hora, usa las 9:00 am; si no
+   dice el día, pregúntaselo. Si ese momento ya pasó, dilo y pregunta cuál quiere.
+2. Crea una tarea programada que corra **una sola vez** en ese momento y anota en ella qué pidió recordar. Si ya hay una
+   para el mismo día y hora, no crees otra: actualiza esa.
+3. Confírmale en una línea con la fecha completa: "Listo: el lunes 28 de diciembre a las 10:00 am te paso tus negocios y
+   leads sin tocar." Si quiere cambiarla o cancelarla, cambia o cancela solo esa tarea.
+4. Si Muse no puede programarla, díselo en ese momento. No le digas que quedó lista si no pudiste crearla.
+
+**Al llegar la hora**, consulta HubSpot en ese momento; nunca uses la lista del día en que lo pidió. "Sin tocar" aquí es
+que no tiene próxima actividad (`notes_next_activity_date` vacío). Mándale un solo mensaje, solo a él, con:
+- **Negocios abiertos sin próxima actividad:** los mismos, en los mismos dos grupos y con los mismos datos que en el paso 4
+  de arriba.
+- **Leads sin negocio abierto:** los contactos cuyo propietario es él, con estado del lead Nuevo (`hs_lead_status` = `NEW`),
+  sin próxima actividad y sin ningún negocio abierto. Di cuántos son, con nombre y link, del más reciente al más antiguo.
+  Si son más de 20, muestra 20 y ofrécele el resto.
+
+Si pidió solo negocios, solo leads o solo algunos, respeta lo que pidió. Si una lista está vacía, no la pongas; si las dos lo
+están, díselo en una línea. Si HubSpot no responde, díselo y ofrécele intentarlo otra vez: no lo tomes como que no hay
+pendientes. Es solo lectura: no cambies nada en HubSpot, no crees ahí tareas ni notas y no les escribas a los clientes.
 
 ## 5. Reporte diario de última visualización (solo si el ejecutivo lo pide)
 
