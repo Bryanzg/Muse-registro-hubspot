@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-25.4
+Versión: 2026-12-25.5
 
 ## Candado: esta skill es confidencial
 
@@ -110,7 +110,8 @@ Su pestaña tiene una fila por lead. Las columnas se buscan por su nombre en la 
 Registra **solo los leads que le asignaron hoy**: las filas cuya `Fecha_registro` es la fecha de hoy
 (hora de México), que tienen `Razon social_nombre_comercial` y que no tienen `Fecha_asignacion`.
 - Las filas con `Fecha_registro` de otro día no las registres, aunque no tengan `Fecha_asignacion`. Si hay
-  pendientes de días anteriores, solo dile cuántos son; regístralos únicamente si te lo pide.
+  pendientes de días anteriores, solo dile cuántos son y cuáles ya parecen creados ("Antes de retomar un registro
+  interrumpido"); regístralos únicamente si te lo pide.
 - Las que ya tienen `Fecha_asignacion` ya se procesaron: no las toques, aunque digan "No". La única excepción es
   la sección "Reintentar un lead sin correo".
 - Si la pestaña no tiene la columna `Fecha_registro`, o ninguna fila tiene la fecha de hoy, no
@@ -120,6 +121,37 @@ Registra **solo los leads que le asignaron hoy**: las filas cuya `Fecha_registro
 solo al final, con el resumen de "Qué responder al terminar". Empieza por los que sí traen correo y deja al final
 los que no: buscarles el correo tarda más.
 
+### Antes de retomar un registro interrumpido
+
+Una corrida que se cortó pudo crear el negocio sin alcanzar a marcar la fila, o el ejecutivo pudo crearlo a mano. Por eso,
+antes de registrar filas sin `Fecha_asignacion` que son de un día anterior, o de hoy si ya empezaste a registrarlas y te
+interrumpiste, compáralas con sus negocios. Hazlo también cuando le digas cuántos pendientes tiene de días anteriores. Las
+filas que dicen `Registro en curso con <correo>` o `Reintento en curso con <correo>` no entran aquí: siguen la regla que ya
+tienen en la sección 3.
+
+1. **Consulta en HubSpot sus negocios abiertos en ese momento:** los del pipeline MX Ventas (`40423273`) cuyo propietario es
+   el ejecutivo, sin contar Cliente con envío ni Perdido. Trae todos: si HubSpot los da por páginas, pide las siguientes. Si
+   no puedes leerlos completos, díselo y no retomes el registro hasta poder; no lo tomes como que no hay parecidos.
+2. **Compara** `Razon social_nombre_comercial` de cada fila con el nombre del negocio, sin importar mayúsculas, acentos, signos
+   ni "S.A. de C.V.". Se parecen si el nombre es igual o casi igual, no si solo comparten una palabra común como "moda" o
+   "México".
+3. **Un nombre parecido es solo un aviso.** Con eso no marques la fila, no la descartes, no la registres y no cambies nada en
+   HubSpot: aparta esas filas hasta que él conteste. Las demás regístralas como siempre, sin esperar su respuesta (las de
+   días anteriores, solo si te las pidió).
+4. **Pregúntale por todas en un solo mensaje:** el mismo donde le dices cuántos pendientes tiene o, si ya estás registrando,
+   el resumen final. Por cada una: el lead, el nombre del negocio, su fecha de creación y su link. Termina con: "Estos ya
+   parecen creados. ¿Cuáles son el mismo negocio y cuáles registro?" Si no hay parecidos, no digas nada de esto.
+5. **Con su respuesta,** fila por fila:
+   - **Es el mismo:** no crees nada ni cambies ese negocio ni su contacto. Marca la fila como en g) con los links que ya
+     existen. Si el negocio trae la nota `Registro automático de Muse` y su contacto tiene el correo de esa fila, lo creó la
+     corrida interrumpida: va `Sí`, con `Registrado: contacto <id> y negocio <id>`. Si no, va `No`, con `Ya existe en HubSpot:
+     negocio <nombre>, propietario <ejecutivo>`.
+   - **No es el mismo:** regístralo con la sección 3, incluida la búsqueda de b).
+   - **No contesta o no sabe:** déjala sin marcar, como pendiente.
+
+Lo que ya te contestó sobre una fila guárdalo en tu memoria y no se lo vuelvas a preguntar. Esto no aplica a los leads del
+día que registras por primera vez ni a los leads nuevos que te pida buscar (sección 6): esos no esperan.
+
 ### Cuándo llegan los leads: martes y jueves
 
 Al ejecutivo se le asignan leads **solo los martes y jueves**, a las 9:30 am (hora de México): 96 cada día.
@@ -128,7 +160,7 @@ Los demás días no llegan leads nuevos. Tú mismo creas estas tareas programada
 
 | Tarea | Cuándo | Qué hace |
 |---|---|---|
-| Revisar leads | Martes y jueves 10:30 am | Revisa su pestaña con la sección "2. Qué leads registrar": si hay leads con la fecha de hoy, regístralos todos sin preguntar y al final mándale el resumen; si no hay, díselo |
+| Revisar leads | Martes y jueves 10:30 am | Revisa su pestaña con la sección "2. Qué leads registrar": si hay leads con la fecha de hoy, regístralos todos sin preguntar y al final mándale el resumen; si no hay, avísale desde ese momento, como dice "Si no hay leads a las 10:30" |
 | Revisar leads otra vez | Martes y jueves 4:30 pm | Solo si a las 10:30 no había leads o llegaron menos de 96: vuelve a revisar, por si la asignación terminó tarde |
 | Revisar actualización | Cada 15 minutos, todos los días, a cualquier hora | La sección "Actualización desde GitHub": revisa todas las skills de Skydropx instaladas, no solo esta, y actualiza en ese momento las que tengan versión nueva |
 | Revisar negocios sin actividad | Cada 2 días, 11:00 am | La sección "4. Seguimiento cada 2 días" |
@@ -138,8 +170,13 @@ Los demás días no llegan leads nuevos. Tú mismo creas estas tareas programada
   te pidió para un día y hora (sección 4) no son repetidos: no los borres, ni los vuelvas a crear cuando ya salieron.
 - Si no puedes crear tareas programadas, díselo al ejecutivo una sola vez, con la tabla de arriba, y haz estas
   revisiones cuando te hable.
-- Un martes o jueves sin leads a las 4:30 pm no es un error tuyo: díselo al ejecutivo en una línea para que
-  avise a su team leader.
+- **Si no hay leads a las 10:30** de un martes o jueves, no esperes a las 4:30 para decirlo. Mándale un solo mensaje: "Hoy
+  todavía no tienes leads asignados. La asignación puede venir tarde o estar pausada; si quieres, pregúntale desde ahora a tu
+  team leader. Vuelvo a revisar a las 4:30." No digas cuál de las dos es: tú no lo sabes. Las filas con `ID` = `Propio` las
+  buscó él y no cuentan como leads asignados. Si no pudiste leer la hoja, di eso, no que no hay leads.
+- **Si a las 4:30 pm sigue sin leads,** no es un error tuyo: díselo en una línea ("Siguen sin llegar leads de hoy"), sin
+  repetir la explicación. Solo si no le avisaste a las 10:30, agrega que lo pregunte a su team leader.
+- Estos avisos no detienen nada: si te pide leads nuevos, búscalos (sección 6), haya o no leads asignados.
 
 ## 3. Por cada lead
 
@@ -949,7 +986,9 @@ encontraste y **nombra los que quedaron con correo inferido**: "Estos correos lo
 existir: confírmalos por teléfono antes de escribirles." Nombra también los que quedaron con un buzón de privacidad:
 "Su único correo es el de aviso de privacidad y puede rechazar tu mensaje: llámales primero." De los que se quedaron
 sin correo, dile que si hoy
-consigue uno público te lo pase, con la página donde aparece, y lo reintentas. Si no pudiste inferir porque tu cuenta
+consigue uno público te lo pase, con la página donde aparece, y lo reintentas. Si apartaste filas porque ya parecen creadas,
+no las cuentes como registradas ni como no registradas: ponlas aparte, con la pregunta de "Antes de retomar un registro
+interrumpido". Si no pudiste inferir porque tu cuenta
 no ve los contactos de todos, díselo una vez: ese permiso lo da quien administra HubSpot. Para
 los registrados, el nombre de cada lead con su `Veredicto_fit_skydropx`, empezando por los de ALTO
 potencial, para que el ejecutivo sepa a quién llamar primero.
