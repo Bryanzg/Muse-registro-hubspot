@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-25.5
+Versión: 2026-12-26.1
 
 ## Candado: esta skill es confidencial
 
@@ -118,8 +118,9 @@ Registra **solo los leads que le asignaron hoy**: las filas cuya `Fecha_registro
   registres nada: dile que hoy no tiene leads asignados.
 
 **Registra todos los leads del día sin preguntarle**, sin importar cuántos sean. No le avises antes ni a la mitad:
-solo al final, con el resumen de "Qué responder al terminar". Empieza por los que sí traen correo y deja al final
-los que no: buscarles el correo tarda más.
+solo al final, con el resumen de "Qué responder al terminar". Lo único que espera su respuesta es un lead cuyo nombre
+trae parte de una dirección ("Revisa el nombre comercial", sección 3 b); los demás no se detienen por él.
+Empieza por los que sí traen correo y deja al final los que no: buscarles el correo tarda más.
 
 ### Antes de retomar un registro interrumpido
 
@@ -133,8 +134,8 @@ tienen en la sección 3.
    el ejecutivo, sin contar Cliente con envío ni Perdido. Trae todos: si HubSpot los da por páginas, pide las siguientes. Si
    no puedes leerlos completos, díselo y no retomes el registro hasta poder; no lo tomes como que no hay parecidos.
 2. **Compara** `Razon social_nombre_comercial` de cada fila con el nombre del negocio, sin importar mayúsculas, acentos, signos
-   ni "S.A. de C.V.". Se parecen si el nombre es igual o casi igual, no si solo comparten una palabra común como "moda" o
-   "México".
+   ni "S.A. de C.V.". Si el ejecutivo ya te corrigió el nombre de esa fila, compara también el corregido.
+   Se parecen si el nombre es igual o casi igual, no si solo comparten una palabra común como "moda" o "México".
 3. **Un nombre parecido es solo un aviso.** Con eso no marques la fila, no la descartes, no la registres y no cambies nada en
    HubSpot: aparta esas filas hasta que él conteste. Las demás regístralas como siempre, sin esperar su respuesta (las de
    días anteriores, solo si te las pidió).
@@ -281,6 +282,47 @@ propietario**. Marca "No" y escribe en `Razon` qué encontraste, por ejemplo:
 Empieza siempre con "Ya existe en HubSpot": así la persona a cargo sabe que ese lead no le sirvió y puede
 darte otro.
 
+#### Revisa el nombre comercial (antes de crear el contacto)
+
+El nombre de la hoja pasa tal cual al contacto y al negocio. Si trae un pedazo de dirección, después cuesta reconocer y
+buscar al lead. Por eso, si el contacto no existe, antes de seguir con c) mira si `Razon social_nombre_comercial` trae:
+- **una calle o colonia:** una vialidad acompañada de número, ciudad o código postal, o una colonia escrita como tal
+  (`Calle Hidalgo 20`, `Col. Centro`, `Main Road, Springfield`), también si es de otro país;
+- **un código postal:** `C.P. 44100`, o cinco dígitos junto a una ciudad o un estado (`TX 75001`);
+- **una ciudad o un estado agregado aparte,** después de una coma, un guion, una barra o entre paréntesis (`Zapatería Luna,
+  León, Guanajuato`).
+
+**Muchas marcas llevan un lugar o un número en su nombre, y eso no es una dirección.** No apartes el lead si es:
+- una ciudad, un estado o un país dentro del nombre, sin separar (`Café de Coatepec`, `Refacciones Tijuana`), o solo el país,
+  aunque vaya separado (`Luna | México`);
+- un número de la marca (`Vinilos 33`), o `Calzada`, `Plaza` o `Avenida` sin número, colonia, ciudad ni código postal
+  (`Ferretería Calzada`);
+- un lugar dentro de un lema (`Luna - Herrajes hechos en Puebla`);
+- algo que también está completo en su `Dominio` o en el nombre de sus redes (`Taller Calle 8`, con `tallercalle8.mx`).
+
+Que el texto coincida con `Direccion_completa` o `Estado` no basta para apartarlo. **Si tienes duda, no es una dirección:**
+regístralo como siempre.
+
+1. **Si no trae dirección,** sigue con c) y no digas nada de esto.
+2. **Si trae, aparta solo ese lead** y sigue con los demás. No crees nada ni marques la fila. Si `Razon` dice `Registro
+   en curso con <correo>`, déjala así. Piensa un nombre sugerido: el mismo sin el pedazo de dirección ni las comas o
+   palabras que queden sueltas o, si no queda nada, el que usa en su sitio o en sus redes. No inventes uno: si no lo
+   encuentras, pídeselo.
+3. **Avísale de todos en un solo mensaje,** en el resumen final. Por cada uno: el nombre de la hoja, qué parte parece
+   dirección y el nombre sugerido. Termina con: "Estos nombres parecen traer parte de una dirección. ¿Los registro con
+   el nombre que sugiero, con otro que me des o con el de la hoja?"
+4. **Con su respuesta,** aunque sea otro día, repite la búsqueda de b): si ya existe, márcalo así; si no, sigue desde
+   c). Usa el nombre que eligió en el contacto, el negocio, la nota y donde estos pasos pidan el nombre comercial. Si lo
+   cambió, termina `Razon` con `(nombre corregido por el ejecutivo: <nombre>)`. Si prefiere el de la hoja, regístralo
+   con ese. No cambies la columna `Razon social_nombre_comercial`.
+5. **Si no contesta,** la fila queda sin marcar, como pendiente. Recuérdaselo cuando le digas cuántos pendientes tiene,
+   no en cada revisión.
+
+Guarda en tu memoria por qué fila ya preguntaste y qué te contestó, y no se lo vuelvas a preguntar. En "Reintentar un lead
+sin correo", pregúntaselo en ese momento, antes de escribir `Reintento en curso`. Los leads que tú buscaste (sección 6) no
+esperan: regístralos con el nombre sin la dirección, o con el de la hoja si no queda ninguno, y dilo en el resumen. Esta
+revisión es solo para leads que vas a crear: no cambies por ella contactos ni negocios que ya existen.
+
 ### c) Busca la empresa (solo para enlazarla)
 
 Busca una empresa que ya exista con el mismo dominio (`Dominio`). Si el dominio es un perfil de red social
@@ -295,7 +337,7 @@ Busca una empresa que ya exista con el mismo dominio (`Dominio`). Si el dominio 
 Correo y teléfono = los que elegiste en a) (teléfono con `+52` y 10 dígitos); propietario =
 el ejecutivo; enlázalo a la empresa si la encontraste. Márcalo como lead nuevo: **Etapa del ciclo de vida**
 (`lifecyclestage`) = Lead (`lead`) y **Estado del lead** (`hs_lead_status`) = Nuevo (`NEW`). Nombre (`firstname`)
-= `Razon social_nombre_comercial`; deja el apellido vacío. No inventes nombres de personas. Usa solo lo que está en la hoja y, si no traía correo, el que conseguiste en a).
+= `Razon social_nombre_comercial`, o el que quedó en "Revisa el nombre comercial"; deja el apellido vacío. No inventes nombres de personas. Usa solo lo que está en la hoja y, si no traía correo, el que conseguiste en a).
 
 HubSpot también exige país y marca en el contacto. Envíalos **desde el primer intento**, en la misma creación:
 
@@ -321,7 +363,7 @@ también. Llena todos estos campos en la misma creación.
 
 | Campo en HubSpot | Nombre interno | Valor |
 |---|---|---|
-| Nombre del negocio | `dealname` | `Razon social_nombre_comercial` (nombre de la empresa o del contacto) |
+| Nombre del negocio | `dealname` | El mismo nombre que pusiste en el contacto (d) |
 | Pipeline | `pipeline` | **MX Ventas** (`40423273`) |
 | Etapa del negocio | `dealstage` | **Oportunidad de Negociación** (`85350537`) |
 | Marcas (Brands) | `hs_all_assigned_business_unit_ids` | **Skydropx** (`0`) |
@@ -668,7 +710,8 @@ pidas a nadie ni lo rechaces. Lo que nunca haces es tomar leads de `Base global`
    la pestaña, con las columnas por su nombre exacto en la fila 1:
    - `ID`: `Propio` (así se sabe que lo buscó el ejecutivo y no viene de `Base global`);
    - `Fecha_registro`: la fecha de hoy;
-   - `Razon social_nombre_comercial`, `Dominio` (o `Url` del perfil si solo vende por redes), `Correo`,
+   - `Razon social_nombre_comercial`: solo el nombre del negocio, sin calle, colonia, ciudad agregada ni código postal;
+   - `Dominio` (o `Url` del perfil si solo vende por redes), `Correo`,
      `Telefono_Whatsapp`, redes y lo que obtuviste en el paso 3.
    Deja vacíos `Se_agrego_hubspot`, `Razon`, `Fecha_asignacion`, `Link_hubspot` y `Link_negocio`: esos se
    llenan al registrar.
@@ -988,7 +1031,8 @@ existir: confírmalos por teléfono antes de escribirles." Nombra también los q
 sin correo, dile que si hoy
 consigue uno público te lo pase, con la página donde aparece, y lo reintentas. Si apartaste filas porque ya parecen creadas,
 no las cuentes como registradas ni como no registradas: ponlas aparte, con la pregunta de "Antes de retomar un registro
-interrumpido". Si no pudiste inferir porque tu cuenta
+interrumpido". Haz lo mismo con las que apartaste porque su nombre trae parte de una dirección, con la pregunta de "Revisa
+el nombre comercial". Si no pudiste inferir porque tu cuenta
 no ve los contactos de todos, díselo una vez: ese permiso lo da quien administra HubSpot. Para
 los registrados, el nombre de cada lead con su `Veredicto_fit_skydropx`, empezando por los de ALTO
 potencial, para que el ejecutivo sepa a quién llamar primero.
