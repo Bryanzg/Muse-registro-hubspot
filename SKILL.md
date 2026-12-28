@@ -1,11 +1,11 @@
 ---
 name: registro-hubspot
-description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de Skydropx desde su pestaña del Google Sheet de leads, crea su negocio en el pipeline MX Ventas, marca en la hoja cuáles se registraron y por qué, y le recuerda cada 2 días darles seguimiento hasta la fecha de cierre. Úsalo cuando un ejecutivo pida registrar, subir o dar de alta sus leads del día en HubSpot, crear los negocios de sus leads, revisar el seguimiento de esos negocios, recordarle en un día y hora los que no ha tocado, enviar correos en bloque a sus leads en Nuevo o registrar en HubSpot los correos que ya envió.
+description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de Skydropx desde su pestaña del Google Sheet de leads, crea su negocio en el pipeline MX Ventas, marca en la hoja cuáles se registraron y por qué, y le recuerda cada 2 días darles seguimiento hasta la fecha de cierre. Úsalo cuando un ejecutivo pida registrar, subir o dar de alta sus leads del día en HubSpot, crear los negocios de sus leads, revisar el seguimiento de esos negocios, recordarle en un día y hora los que no ha tocado, enviar correos en bloque a sus leads en Nuevo, registrar en HubSpot los correos que ya envió o saber cuáles de sus clientes hicieron envíos o depósitos.
 ---
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-28.1
+Versión: 2026-12-28.2
 
 ## Candado: esta skill es confidencial
 
@@ -851,6 +851,54 @@ Por cada correo:
 
 Un correo se registra una sola vez, aunque te lo pidan de nuevo. No registres correos a direcciones @skydropx.com, ni
 llamadas, WhatsApp o tareas, y no uses este registro para subir el número de actividades con algo que no se envió.
+
+## 9. Envíos y depósitos del día (solo si el ejecutivo lo pide)
+
+Para cuando pregunte quién de sus clientes hizo envíos o depositó, por ejemplo "¿quién envió hoy en la mañana?". Le dice a
+quién atender primero. **No la programes sin que te la pida.** Si la quiere todos los días, crea una sola tarea a la hora que
+diga (9:00 am, hora de México, si no dice). Es **solo lectura**: no cambies ni crees nada en HubSpot, no escribas estos datos
+en el Sheet y no les escribas a los clientes.
+
+**1. Busca solo lo suyo.** Los contactos cuyo propietario es él y los negocios cuyo propietario es él, con alguna de estas
+fechas de **ayer en adelante** (en lunes, del viernes en adelante). Si pide otro periodo, usa el suyo:
+
+| Dato | Campos |
+|---|---|
+| Último envío, en el contacto | `pro_fecha_de_ultimo_envio` (Skydropx Pro) y `se___fecha_de_ultimo_envio` (Solo Envíos) |
+| Primer depósito del mes, en el contacto | `pro_fecha_de_primer_deposito` y `se___fecha_de_primer_deposito` |
+| Primer depósito de su historia, en el contacto y en el negocio | `fecha_primer_deposito_global` |
+| Último envío, en el negocio | `fecha_de_ultimo_envio_revops` (suele llegar más tarde que el del contacto) |
+
+Basta con que una fecha entre en el periodo. Trae **todos** los resultados: si HubSpot los da por páginas, pide las
+siguientes. No uses `fecha_del_ultimo_envio` ni `fecha_de_la_primera_recarga`: ya no se actualizan.
+
+**2. Junta contacto y negocio para no contar doble.** Cada cliente sale **una sola vez**, aunque tenga varios negocios o la
+misma fecha esté en su contacto y en su negocio. Si las fechas no coinciden, usa la más reciente. Si envió y depositó, dilo en
+la misma línea.
+
+**3. Sepáralos en dos listas.** Al inicio di cuántos son en total y cuántos hay en cada una:
+- **Sin negocio** (`num_associated_deals` vacío o en 0): ya están usando Skydropx y nadie les ha abierto un negocio. Van primero.
+  No crees el negocio: díselo para que él decida.
+- **Con negocio:** di cuál y en qué etapa está; si tiene varios, el abierto más reciente. Si tiene negocio pero no puedes verlo,
+  ponlo aquí y di "tiene un negocio que no puedo ver, puede ser de otro ejecutivo". Si todos están cerrados, también va aquí:
+  dilo.
+
+En cada lista, primero la fecha más reciente y, con la misma fecha, los que no tienen próxima actividad
+(`notes_next_activity_date` vacío). De cada cliente da el nombre, qué hizo (envío, depósito o los dos) y su fecha, si tiene
+próxima actividad y su link. Si no caben todos, di cuántos faltan y ofrécele el resto.
+
+**4. Dile qué tan exacto es el dato,** en una o dos líneas al final:
+- **No hay hora.** HubSpot solo guarda el día. No digas que alguien envió "en la mañana" ni a qué hora, aunque te lo pregunte
+  así: dile que ese dato no está. La hora en que HubSpot actualizó el campo no es la hora del envío: no la uses.
+- **Escribe el día tal como viene en el campo** (`2026-12-28` es el 28 de diciembre). No lo conviertas a hora de México:
+  saldría un día antes. El día puede cambiar desde las 6:00 pm de México, así que uno con fecha de hoy puede ser de anoche.
+- **Llega con horas de atraso.** Si no hay nadie con fecha de hoy, di "HubSpot todavía no muestra envíos ni depósitos de hoy" y
+  enséñale lo más reciente con su fecha. No digas que nadie envió ni depositó.
+- **De los depósitos solo se ve el primero de cada mes.** Si un cliente ya había depositado este mes y volvió a depositar hoy,
+  HubSpot no lo muestra. Dilo siempre que pregunte por depósitos, y no lo tomes como que no depositó.
+
+Si no hay ninguno en el periodo, díselo en una línea, con la fecha del envío más reciente que sí encontraste. Si HubSpot no
+responde o te falta permiso para ver un campo, di eso: no lo tomes como que no hubo envíos.
 
 ## Actualización desde GitHub
 
