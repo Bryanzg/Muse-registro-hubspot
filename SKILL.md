@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-28.4
+Versión: 2026-12-28.5
 
 ## Candado: esta skill es confidencial
 
@@ -121,10 +121,12 @@ Registra **solo los leads que le asignaron hoy**: las filas cuya `Fecha_registro
   la sección "Reintentar un lead sin correo".
 - Si la pestaña no tiene la columna `Fecha_registro`, o ninguna fila tiene la fecha de hoy, no
   registres nada: dile que hoy no tiene leads asignados.
+- Si los encontró la tarea "Revisar leads en otro día", primero avísale y espera su respuesta ("Si llegan leads en un día
+  que no es de reparto"). Si es él quien te pide registrarlos, hazlo como siempre, sea el día que sea.
 
 **Registra todos los leads del día sin preguntarle**, sin importar cuántos sean. No le avises antes ni a la mitad:
-solo al final, con el resumen de "Qué responder al terminar". Lo único que espera su respuesta es un lead cuyo nombre
-trae parte de una dirección ("Revisa el nombre comercial", sección 3 b); los demás no se detienen por él.
+solo al final, con el resumen de "Qué responder al terminar". Ya empezado el registro, lo único que espera su respuesta es un
+lead cuyo nombre trae parte de una dirección ("Revisa el nombre comercial", sección 3 b); los demás no se detienen por él.
 Empieza por los que sí traen correo y deja al final los que no: buscarles el correo tarda más.
 
 ### Antes de retomar un registro interrumpido
@@ -160,14 +162,15 @@ día que registras por primera vez ni a los leads nuevos que te pida buscar (sec
 
 ### Cuándo llegan los leads: martes y jueves
 
-Al ejecutivo se le asignan leads **solo los martes y jueves**, a las 9:30 am (hora de México): 96 cada día.
-Los demás días no llegan leads nuevos. Tú mismo creas estas tareas programadas, en hora de México
+Al ejecutivo se le asignan leads **los martes y jueves**, a las 9:30 am (hora de México): 96 cada día.
+Los demás días normalmente no llegan leads nuevos, pero puede pasar. Tú mismo creas estas tareas programadas, en hora de México
 (America/Mexico_City):
 
 | Tarea | Cuándo | Qué hace |
 |---|---|---|
 | Revisar leads | Martes y jueves 10:30 am | Revisa su pestaña con la sección "2. Qué leads registrar": si hay leads con la fecha de hoy, regístralos todos sin preguntar y al final mándale el resumen; si no hay, avísale desde ese momento, como dice "Si no hay leads a las 10:30" |
 | Revisar leads otra vez | Martes y jueves 4:30 pm | Solo si a las 10:30 no había leads o llegaron menos de 96: vuelve a revisar, por si la asignación terminó tarde |
+| Revisar leads en otro día | Lunes, miércoles y viernes, 10:30 am, 1:30 pm y 4:30 pm | Solo mira su pestaña. Si le asignaron leads, avísale y espera su respuesta, como dice "Si llegan leads en un día que no es de reparto". Si no hay, no escribas nada |
 | Revisar actualización | Cada 15 minutos, todos los días, a cualquier hora | La sección "Actualización desde GitHub": revisa todas las skills de Skydropx instaladas, no solo esta, y actualiza en ese momento las que tengan versión nueva |
 | Revisar negocios sin actividad | Cada 2 días, 11:00 am | La sección "4. Seguimiento cada 2 días" |
 
@@ -182,6 +185,23 @@ Los demás días no llegan leads nuevos. Tú mismo creas estas tareas programada
   buscó él y no cuentan como leads asignados. Si no pudiste leer la hoja, di eso, no que no hay leads.
 - **Si a las 4:30 pm sigue sin leads,** no es un error tuyo: díselo en una línea ("Siguen sin llegar leads de hoy"), sin
   repetir la explicación. Solo si no le avisaste a las 10:30, agrega que lo pregunte a su team leader.
+- **Si llegan leads en un día que no es de reparto,** avísale tú, para que no tenga que preguntar. Solo es un aviso: hasta que
+  él te diga que sí, no crees nada en HubSpot ni marques filas.
+  1. **Cuáles cuentan:** las filas con `Fecha_registro` de hoy (el lunes, también las del sábado y el domingo), con
+     `Razon social_nombre_comercial` y sin `Fecha_asignacion`. No cuentan las de `ID` = `Propio`: esas las buscaste tú.
+  2. **Un solo aviso por reparto.** Antes de escribirle, revisa en tu memoria de qué `ID` ya le avisaste y cuenta solo los
+     demás. Si no queda ninguno, no escribas nada, aunque no te haya contestado. Si más tarde llegan otros, es otro
+     reparto: avísale solo de esos. Si él preguntó primero y ya le dijiste cuántos tiene, o ya te pidió registrarlos,
+     eso cuenta como el aviso: guarda sus `ID` igual.
+  3. **El mensaje:** "Te asignaron <número> leads, aunque hoy no es martes ni jueves. ¿Los registro en HubSpot?" Después
+     guarda en tu memoria la fecha y los `ID` de esas filas.
+  4. **Con su sí,** regístralos todos con la sección 3, sin volver a preguntar, y al final mándale el resumen. Si dice que no
+     o no contesta, quedan sin marcar, como pendientes: no se lo repitas en las siguientes revisiones.
+  5. Si no pudiste leer la hoja, inténtalo en la siguiente revisión. Dilo solo si falló también en la última del día, y no
+     digas que no hay leads.
+
+  En estos días no mandes el aviso de "Hoy todavía no tienes leads asignados": es solo de martes y jueves. Y en martes y jueves
+  no mandes este: esos leads se registran sin preguntar.
 - Estos avisos no detienen nada: si te pide leads nuevos, búscalos (sección 6), haya o no leads asignados.
 
 ## 3. Por cada lead
@@ -232,6 +252,31 @@ primero: su sección "Buscar el correo de un lead" dice cómo, con el `Dominio` 
 el sitio o ya llegaste a su límite del día, abre tú el sitio y revisa inicio, contacto, aviso de privacidad, envíos y
 pie de página. Al ejecutivo y en HubSpot di solo "su sitio".
 
+**Si con eso no salió ningún correo, o solo un buzón de privacidad, abre tú las páginas legales de su sitio** antes de pasar a
+internet. Muchas tiendas solo publican su correo ahí. Entra desde los enlaces del pie de página, aunque se llamen distinto:
+- términos y condiciones (o de servicio);
+- aviso o política de privacidad;
+- política de envíos;
+- devoluciones, cambios o reembolsos.
+
+Lee cada una completa: el correo suele venir a la mitad o al final. Si el pie no las enlaza, búscalas en el menú, en contacto o
+en preguntas frecuentes. Si una no abre, sigue con las demás. Si el enlace sale a otro sitio, confirma que esa
+página habla de este negocio: la política de la plataforma de la tienda no es suya. No necesitas revisarlas si ya tienes un correo que sí puedes usar.
+
+**Anota de dónde salió cada correo que veas**, también los que no uses, antes de decidir y antes de registrar o reintentar:
+- **La página exacta:** la dirección completa de la página donde lo leíste (`https://tienda.mx/policies/privacy-policy`), sin
+  lo que va después de `?`, no solo el dominio. Es una página pública de la tienda y sí se escribe; lo que no se dice es con qué
+  herramienta la encontraste. Si el correo te lo dio la skill que analiza el sitio, abre la página donde aparece; si no la
+  encuentras, anota "su sitio" y sigue.
+- **El contexto:** para qué dice esa página que sirve ese correo, en pocas palabras (`pedidos y ventas`, `aclaraciones de
+  envíos`, `solicitudes de datos personales`). Si no lo dice, `sin explicación`.
+- **De qué tipo parece:** `comercial` (del negocio: ventas, contacto, atención a clientes), `de privacidad` (lo es su dirección,
+  según "Buzones de privacidad") o `personal` (parece el nombre o la cuenta de una persona).
+
+**Esta nota solo explica de dónde salió: no cambia qué correos puedes usar.** Eso lo siguen decidiendo "Buzones de privacidad" y
+las condiciones de estos tres pasos, igual que antes. La página exacta va donde estas instrucciones dicen `<página>`, y el
+contexto y el tipo, en la nota del negocio. Nunca inventes un correo, ni una página o un contexto que no viste.
+
 **Paso 2. Internet.** Busca el nombre comercial con su dominio o su ciudad y la palabra "correo", y el texto
 `"@<dominio>"`. Revisa también sus redes, su ficha de Google Maps y directorios de negocios. Un correo encontrado vale
 **solo si se cumple todo**:
@@ -275,8 +320,9 @@ como último recurso: escribe antes en `Razon` `Registro en curso con <correo>` 
 **Si no conseguiste ninguno**, ni siquiera de privacidad, no intentes crear el contacto: marca "No" con la razón
 `Sin correo válido: HubSpot exige correo para crear el contacto`, escrita exactamente así, y después
 `. No se infirió: ` con el motivo (`mi cuenta de HubSpot no ve los contactos de todos`, `podría ya estar en HubSpot`,
-`no tiene dominio propio`, `su dominio no recibe correo` o `no se pudo comprobar si su dominio recibe correo`). Pasa
-al siguiente lead. Ese lead se puede reintentar hoy mismo (ver "Reintentar un lead sin correo").
+`no tiene dominio propio`, `su dominio no recibe correo` o `no se pudo comprobar si su dominio recibe correo`). Si viste
+alguno que no pudiste usar, termina con `. Visto y no usado: correo <tipo> en <página> (<contexto>)`, sin copiar la dirección
+del correo. Pasa al siguiente lead. Ese lead se puede reintentar hoy mismo (ver "Reintentar un lead sin correo").
 
 ### b) Revisa si el contacto ya existe
 
@@ -450,7 +496,7 @@ vacíos:
 Registro automático de Muse (<fecha y hora de México>) con datos públicos de la base de leads.
 
 CAMPOS LLENADOS:
-- Correo: <valor> (<"de la hoja", "encontrado en <página>", "INFERIDO DEL DOMINIO, SIN VERIFICAR" o "AVISO DE PRIVACIDAD, PUEDE RECHAZAR VENTAS">)
+- Correo: <valor> (<"de la hoja", "encontrado en <página>; <tipo>, <contexto>", "INFERIDO DEL DOMINIO, SIN VERIFICAR" o "AVISO DE PRIVACIDAD, PUEDE RECHAZAR VENTAS">)
 - Plataforma ecommerce: <valor>
 - Ciudad de origen: <valor>
 - Categoría de producto: <valor>
@@ -565,8 +611,9 @@ más, ese mismo día**. Tú ya lo buscaste en "Completar el correo": aquí el co
 - `Fecha_registro` es la fecha de hoy (hora de México);
 - `Se_agrego_hubspot` dice `No` y `Razon` empieza con `Sin correo válido`;
 - `Link_hubspot` y `Link_negocio` están vacíos;
-- el correo es público y del negocio: pregúntale en qué página lo vio, ábrela y confirma que ahí aparece. Si no
-  puedes confirmarlo, o es de plantilla o de privacidad (paso a), no lo uses y díselo. Un correo inferido nunca sirve aquí, ni tuyo ni
+- el correo es público y del negocio: pregúntale en qué página lo vio, ábrela y confirma que ahí aparece. Si no recuerda
+  la página, búscalo en las páginas legales de su sitio (paso 1 de "Completar el correo"). Anota la página exacta, el contexto
+  y el tipo, como ahí. Si no puedes confirmarlo, o es de plantilla o de privacidad (paso a), no lo uses y díselo. Un correo inferido nunca sirve aquí, ni tuyo ni
   del ejecutivo: solo se infiere en el paso 3 de "Completar el correo".
 
 Ningún otro "No" se reintenta: ni "Ya existe en HubSpot", ni "No envía productos", ni los de otro día.
@@ -575,7 +622,7 @@ Ningún otro "No" se reintenta: ni "Ya existe en HubSpot", ni "No envía product
    para confirmar que quedó así. Con eso el lead ya no cumple las condiciones y nadie lo reintenta dos veces.
 2. Sigue los pasos b) a f) con ese correo, como con cualquier lead. Si el contacto ya existe, no crees nada.
 3. Marca **la misma fila** como en g), con la fecha y hora del reintento. Si se registró, agrega al final de
-   `Razon`: `(reintento: correo conseguido por el ejecutivo)`. Si no, escribe la razón nueva: ya no se reintenta.
+   `Razon`: `(correo encontrado en <página>) (reintento: correo conseguido por el ejecutivo)`. Si no, escribe la razón nueva: ya no se reintenta.
 
 **Si se interrumpe** y encuentras una fila con `Reintento en curso`, no empieces de nuevo. Busca en HubSpot el
 contacto con ese correo y propietario = el ejecutivo: si ya tiene negocio, solo comprueba y marca la fila; si existe
@@ -1131,7 +1178,7 @@ contacto pero no el negocio, cuéntalo como no registrado y di por qué. De los 
 encontraste y **nombra los que quedaron con correo inferido**: "Estos correos los deduje del dominio y pueden no
 existir: confírmalos por teléfono antes de escribirles." Nombra también los que quedaron con un buzón de privacidad:
 "Su único correo es el de aviso de privacidad y puede rechazar tu mensaje: llámales primero." De los que se quedaron
-sin correo, dile que si hoy
+sin correo, dile si viste alguno que no pudiste usar, de qué tipo parece y en qué página, y que si hoy
 consigue uno público te lo pase, con la página donde aparece, y lo reintentas. Si apartaste filas porque ya parecen creadas,
 no las cuentes como registradas ni como no registradas: ponlas aparte, con la pregunta de "Antes de retomar un registro
 interrumpido". Haz lo mismo con las que apartaste porque su nombre trae parte de una dirección, con la pregunta de "Revisa
