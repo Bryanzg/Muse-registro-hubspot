@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-28.8
+Versión: 2026-12-28.9
 
 ## Candado: esta skill es confidencial
 
@@ -117,8 +117,8 @@ Registra **solo los leads que le asignaron hoy**: las filas cuya `Fecha_registro
 - Las filas con `Fecha_registro` de otro día no las registres, aunque no tengan `Fecha_asignacion`. Si hay
   pendientes de días anteriores, solo dile cuántos son y cuáles ya parecen creados ("Antes de retomar un registro
   interrumpido"); regístralos únicamente si te lo pide.
-- Las que ya tienen `Fecha_asignacion` ya se procesaron: no las toques, aunque digan "No". La única excepción es
-  la sección "Reintentar un lead sin correo". Si `Razon` dice que falta la nota, la nota se crea en HubSpot, sin tocar la fila.
+- Las que ya tienen `Fecha_asignacion` ya se procesaron: no las toques, aunque digan "No". Las únicas excepciones son
+  las secciones "Reintentar un lead sin correo" y "Registrar los que se omitieron por bajo potencial". Si `Razon` dice que falta la nota, la nota se crea en HubSpot, sin tocar la fila.
 - Si la pestaña no tiene la columna `Fecha_registro`, o ninguna fila tiene la fecha de hoy, no
   registres nada: dile que hoy no tiene leads asignados.
 - Si los encontró la tarea "Revisar leads en otro día", primero avísale y espera su respuesta ("Si llegan leads en un día
@@ -128,7 +128,16 @@ Registra **solo los leads que le asignaron hoy**: las filas cuya `Fecha_registro
 solo al final, con el resumen de "Qué responder al terminar". Ya empezado el registro, lo único que espera su respuesta es un
 lead cuyo nombre trae parte de una dirección ("Revisa el nombre comercial", sección 3 b); los demás no se detienen por él.
 Si vence una aprobación de HubSpot, sí te detienes: sigue "Si vence una aprobación o se corta a mitad de un lead" (sección 3).
-Empieza por los que sí traen correo y deja al final los que no: buscarles el correo tarda más.
+
+**El veredicto nunca es razón para no registrar un lead.** Se registran todos: ALTO, MEDIO, BAJO y los que no tienen veredicto,
+también los que buscaste tú (sección 6). `Veredicto_fit_skydropx` y `Razon_breve` solo sirven para el orden y para que el ejecutivo
+sepa a quién llamar primero. Si `Razon_breve` dice "pocos datos" o "confírmalos antes de invertir tiempo", es un consejo para su
+llamada, no una instrucción de omitirlo. Nunca marques "No" por el veredicto, por pocos envíos estimados ni por un puntaje bajo. Si
+antes los omitías, o tu memoria dice que lo hagas, eso ya no vale. Si te pide dejarlos fuera, dile que se registran todos y que
+los de bajo potencial van al final. Las demás razones para no registrar siguen igual.
+
+**En este orden:** primero ALTO, luego MEDIO, luego los que no tienen veredicto y al final BAJO. Con el mismo veredicto, empieza por
+los que sí traen correo y deja al final los que no: buscarles el correo tarda más.
 
 ### Antes de retomar un registro interrumpido
 
@@ -679,7 +688,9 @@ correo o cuando te pida subirlo de todas formas.
 
 **Solo si se cumple todo**, leyendo otra vez la fila en ese momento:
 - `Fecha_registro` es la fecha de hoy (hora de México);
-- `Se_agrego_hubspot` dice `No` y `Razon` empieza con `Sin correo válido`;
+- `Se_agrego_hubspot` dice `No` y `Razon` empieza con `Sin correo válido`, o dice con otras palabras que lo único que faltó fue un
+  correo (`Sin correo público en su sitio oficial: no se pudo registrar`). No cuenta si dice que ya existe en HubSpot, que se creó
+  algo, `en curso` o `reintento`;
 - `Link_hubspot` y `Link_negocio` están vacíos;
 - tienes un correo que se puede usar, por una de estas dos vías:
   - **Te lo da el ejecutivo.** Pregúntale en qué página lo vio, ábrela y confirma que ahí aparece. Si no recuerda la página, búscalo
@@ -689,7 +700,8 @@ correo o cuando te pida subirlo de todas formas.
   - **Te pide subirlo sin darte uno.** Repite "Completar el correo" completo: usa el que esté publicado y, si no hay, infiérelo con las
     condiciones del paso 3. Si aun así no hay correo que usar, díselo y deja la fila como está: eso no gasta el reintento.
 
-Ningún otro "No" se reintenta: ni "Ya existe en HubSpot", ni "No envía productos", ni los de otro día.
+Ningún otro "No" se reintenta: ni "Ya existe en HubSpot", ni "No envía productos", ni los de otro día. Los que se omitieron por su
+veredicto tienen su propia sección, la que sigue.
 
 1. **Aparta la fila antes de tocar HubSpot:** cambia `Razon` a `Reintento en curso con <correo>` y vuelve a leerla
    para confirmar que quedó así. Con eso el lead ya no cumple las condiciones y nadie lo reintenta dos veces.
@@ -704,6 +716,28 @@ aprobación o se corta a mitad de un lead".
 
 **No cambia el cupo.** Es el mismo lead en la misma fila: no agregues filas, no cambies `Fecha_registro` ni `Correo`, y
 no lo cuentes como lead nuevo ni pidas otro en su lugar.
+
+### Registrar los que se omitieron por bajo potencial
+
+Algunos leads quedaron en "No" solo por su veredicto. Ya no es una razón válida: regístralos cuando el ejecutivo lo pida, **aunque
+sean de otro día**. Si ves filas así y no te lo ha pedido, díselo una sola vez, en el resumen o cuando le digas cuántos pendientes
+tiene: "Tienes <número> leads que no se registraron por ser de bajo potencial. ¿Los registro?" Sin su sí, no los toques.
+
+**Solo si se cumple todo**, leyendo otra vez la fila en ese momento:
+- `Se_agrego_hubspot` dice `No` y la única razón que da `Razon` es el veredicto, con esas u otras palabras (`Bajo potencial: no se
+  registra`);
+- `Link_hubspot` y `Link_negocio` están vacíos.
+
+1. **Compáralos con sus negocios abiertos,** como dice "Antes de retomar un registro interrumpido" (sección 2): pudo crearlos a mano
+   después. Los que se parezcan a uno esperan su respuesta y su fila queda como está; los demás siguen.
+2. **Trátalos como cualquier lead:** la sección 3 completa, desde a), sin volver a preguntar. Si no envía productos, no hay correo que
+   usar o el contacto ya existe, va "No" con esa razón, como siempre.
+3. **Apártalos igual que en d),** con `Registro en curso con <correo>` y su `desde`, no con `Reintento en curso`. Con eso la fila ya no
+   cumple las condiciones y nadie la registra dos veces. Aunque ya tenga `Fecha_asignacion`, sigue pendiente hasta que la marques: si
+   se corta, sigue "Si vence una aprobación o se corta a mitad de un lead".
+4. **Marca la misma fila** como en g), con la fecha y hora de hoy, y termina `Razon` con `(antes omitido por bajo potencial)`.
+
+Es el mismo lead: no agregues filas, no cambies `Fecha_registro` ni `Veredicto_fit_skydropx`, y no lo cuentes como lead nuevo.
 
 ### Cuando rebota el correo de un lead ya registrado
 
@@ -1365,6 +1399,7 @@ administrador, cuéntasela al ejecutivo la próxima vez que trabajen.
 - Nunca le envías un correo a un lead sin que el ejecutivo vea antes el mensaje y a quién va, y te diga que sí. Nunca pasas de
   200 al día ni le escribes a quien pidió no recibir correos (sección 7).
 - En un envío en bloque, solo pasas de Nuevo a Abierto los leads cuyo correo sí salió (sección 7).
+- El veredicto nunca es razón para no registrar un lead: los de BAJO potencial también se registran, al final (sección 2).
 - Sin contacto creado no hay negocio. El negocio siempre queda enlazado a su contacto.
 - A un contacto que ya estaba en HubSpot solo le creas negocio si el ejecutivo lo pide, el contacto es suyo, no tiene ninguno y él
   dijo que sí a la lista completa (sección 10). No cambias nada de ese contacto.
