@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-26.1
+Versión: 2026-12-28.1
 
 ## Candado: esta skill es confidencial
 
@@ -610,18 +610,30 @@ tareas ni notas de seguimiento en HubSpot (la única nota es la de registro, del
 
 En cada revisión:
 1. Busca en HubSpot sus negocios del pipeline `40423273` con propietario = el ejecutivo.
-2. Lee de cada uno: etapa, `closedate`, `notes_last_updated` (última actividad) y
-   `notes_next_activity_date` (próxima actividad).
+2. Lee de cada uno: etapa, `closedate`, `createdate`, `notes_last_updated` (última actividad),
+   `notes_next_activity_date` (próxima actividad) y `description` (ahí está el veredicto).
 3. Deja fuera los que ya están cerrados (Cliente con envío o Perdido).
-4. **Avísale de todos los que no tienen próxima actividad** (`notes_next_activity_date` vacío), en un solo mensaje con
-   dos grupos, y di cuántos son en cada uno:
-   - **Sin actividad en los últimos 2 días:** los que ya se están enfriando. Van primero.
+4. **Avísale de todos los que no tienen próxima actividad** (`notes_next_activity_date` vacío), en un solo mensaje. Al
+   inicio di cuántos son en total y cuántos hay de cada tipo:
+   - **Sin actividad en los últimos 2 días:** los que ya se están enfriando.
    - **Con actividad reciente, pero sin próxima actividad:** su última actividad es de hace menos de 2 días. Destácalos
      también como prioritarios; no esperes a que cumplan 2 días sin actividad.
 
-   En cada grupo da el nombre de cada negocio, los días sin actividad, su fecha de cierre y su link, empezando por los
-   de fecha de cierre más cercana. Si un grupo está vacío, no lo pongas. Recuérdale que la próxima actividad la agenda
-   él en HubSpot. Si todos tienen próxima actividad, díselo en una línea. No cambies nada en HubSpot.
+   Ponlos todos en **una sola lista, en este orden**, para que uno de alto potencial no quede al final solo por llevar
+   menos días sin tocar:
+   1. **Por veredicto:** primero ALTO potencial, luego MEDIO, luego los que no tienen veredicto y al final BAJO.
+   2. **Con el mismo veredicto, por días sin actividad:** primero los que llevan más. Si un negocio no tiene ninguna
+      actividad, cuenta los días desde que se creó (`createdate`) y di que no tiene ninguna.
+   3. **Con los mismos días, por fecha de cierre:** primero la más cercana, también si ya venció.
+
+   De cada negocio da el nombre, su veredicto, los días sin actividad, su fecha de cierre y su link. Si no caben todos, di
+   cuántos faltan y ofrécele el resto. Recuérdale que la próxima actividad la agenda él en HubSpot. Si todos tienen próxima
+   actividad, díselo en una línea. No cambies nada en HubSpot.
+
+   **De dónde sale el veredicto:** de la línea `VEREDICTO:` (o `Veredicto_fit_skydropx:`) de la descripción del negocio.
+   Lee solo el veredicto, no la razón que va después del guion largo: ahí también puede decir ALTO o MEDIO. Si no está en
+   la descripción, usa `Veredicto_fit_skydropx` de la fila de su pestaña que tenga ese negocio en `Link_negocio`. Si tampoco
+   está ahí, escribe "sin veredicto". No lo calcules, no lo deduzcas y no lo cambies: aquí solo sirve para ordenar.
 5. **Negocios con la fecha de cierre vencida (hoy o antes):** dile cuáles son y pregúntale si los das por
    perdidos con el motivo **Futura oportunidad**. Si él te pide dar por perdido otro negocio sin actividad, vale
    igual: confirma la lista antes de cambiarla. Si quiere seguir con alguno, dile que cambie su fecha de
@@ -648,7 +660,7 @@ Es **además** del seguimiento cada 2 días: no lo reemplaza, no lo mueve ni lo 
 
 **Al llegar la hora**, consulta HubSpot en ese momento; nunca uses la lista del día en que lo pidió. "Sin tocar" aquí es
 que no tiene próxima actividad (`notes_next_activity_date` vacío). Mándale un solo mensaje, solo a él, con:
-- **Negocios abiertos sin próxima actividad:** los mismos, en los mismos dos grupos y con los mismos datos que en el paso 4
+- **Negocios abiertos sin próxima actividad:** los mismos, en el mismo orden y con los mismos datos que en el paso 4
   de arriba.
 - **Leads sin negocio abierto:** los contactos cuyo propietario es él, con estado del lead Nuevo (`hs_lead_status` = `NEW`),
   sin próxima actividad y sin ningún negocio abierto. Di cuántos son, con nombre y link, del más reciente al más antiguo.
