@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-28.3
+Versión: 2026-12-28.4
 
 ## Candado: esta skill es confidencial
 
@@ -106,6 +106,11 @@ Trabaja solo en su pestaña. No leas ni modifiques las de otros ejecutivos.
 ## 2. Qué leads registrar
 
 Su pestaña tiene una fila por lead. Las columnas se buscan por su nombre en la fila 1, no por su letra.
+
+**De dónde salió cada lead:** lo dice la columna `Origen`: `Base global` (se lo asignaron) o `Buscado por su Muse` (lo buscaste
+tú). Si te pregunta cuáles son de la base y cuáles buscaste, responde con ella y da los dos números por separado. Se calcula
+sola a partir del `ID`: nunca escribas en ella, ni siquiera el mismo texto, porque se rompe para toda la pestaña. Si no está o
+dice un error, guíate por el `ID` (`Propio` = lo buscaste tú).
 
 Registra **solo los leads que le asignaron hoy**: las filas cuya `Fecha_registro` es la fecha de hoy
 (hora de México), que tienen `Razon social_nombre_comercial` y que no tienen `Fecha_asignacion`.
@@ -720,7 +725,8 @@ pidas a nadie ni lo rechaces. Lo que nunca haces es tomar leads de `Base global`
    por redes, llena solo lo que veas publicado y deja vacío lo demás: nunca inventes ni infieras datos.
 4. **Anótalos en la pestaña del ejecutivo que te lo pidió**, nunca en otra. Agrega una fila por lead al final de
    la pestaña, con las columnas por su nombre exacto en la fila 1:
-   - `ID`: `Propio` (así se sabe que lo buscó el ejecutivo y no viene de `Base global`);
+   - `ID`: `Propio`, siempre y escrito así (es lo que separa en la hoja y en las gráficas los leads que buscaste tú de los de
+     `Base global`). No escribas nada en `Origen`: se llena sola;
    - `Fecha_registro`: la fecha de hoy;
    - `Razon social_nombre_comercial`: solo el nombre del negocio, sin calle, colonia, ciudad agregada ni código postal;
    - `Dominio` (o `Url` del perfil si solo vende por redes), `Correo`,
