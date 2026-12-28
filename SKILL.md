@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-28.7
+Versión: 2026-12-28.8
 
 ## Candado: esta skill es confidencial
 
@@ -118,7 +118,7 @@ Registra **solo los leads que le asignaron hoy**: las filas cuya `Fecha_registro
   pendientes de días anteriores, solo dile cuántos son y cuáles ya parecen creados ("Antes de retomar un registro
   interrumpido"); regístralos únicamente si te lo pide.
 - Las que ya tienen `Fecha_asignacion` ya se procesaron: no las toques, aunque digan "No". La única excepción es
-  la sección "Reintentar un lead sin correo".
+  la sección "Reintentar un lead sin correo". Si `Razon` dice que falta la nota, la nota se crea en HubSpot, sin tocar la fila.
 - Si la pestaña no tiene la columna `Fecha_registro`, o ninguna fila tiene la fecha de hoy, no
   registres nada: dile que hoy no tiene leads asignados.
 - Si los encontró la tarea "Revisar leads en otro día", primero avísale y espera su respuesta ("Si llegan leads en un día
@@ -127,6 +127,7 @@ Registra **solo los leads que le asignaron hoy**: las filas cuya `Fecha_registro
 **Registra todos los leads del día sin preguntarle**, sin importar cuántos sean. No le avises antes ni a la mitad:
 solo al final, con el resumen de "Qué responder al terminar". Ya empezado el registro, lo único que espera su respuesta es un
 lead cuyo nombre trae parte de una dirección ("Revisa el nombre comercial", sección 3 b); los demás no se detienen por él.
+Si vence una aprobación de HubSpot, sí te detienes: sigue "Si vence una aprobación o se corta a mitad de un lead" (sección 3).
 Empieza por los que sí traen correo y deja al final los que no: buscarles el correo tarda más.
 
 ### Antes de retomar un registro interrumpido
@@ -134,8 +135,8 @@ Empieza por los que sí traen correo y deja al final los que no: buscarles el co
 Una corrida que se cortó pudo crear el negocio sin alcanzar a marcar la fila, o el ejecutivo pudo crearlo a mano. Por eso,
 antes de registrar filas sin `Fecha_asignacion` que son de un día anterior, o de hoy si ya empezaste a registrarlas y te
 interrumpiste, compáralas con sus negocios. Hazlo también cuando le digas cuántos pendientes tiene de días anteriores. Las
-filas que dicen `Registro en curso con <correo>` o `Reintento en curso con <correo>` no entran aquí: siguen la regla que ya
-tienen en la sección 3.
+filas que dicen `Registro en curso con <correo>` o `Reintento en curso con <correo>` no entran aquí: siguen "Si vence
+una aprobación o se corta a mitad de un lead" (sección 3).
 
 1. **Consulta en HubSpot sus negocios abiertos en ese momento:** los del pipeline MX Ventas (`40423273`) cuyo propietario es
    el ejecutivo, sin contar Cliente con envío ni Perdido. Trae todos: si HubSpot los da por páginas, pide las siguientes. Si
@@ -152,7 +153,9 @@ tienen en la sección 3.
 5. **Con su respuesta,** fila por fila:
    - **Es el mismo:** no crees nada ni cambies ese negocio ni su contacto. Marca la fila como en g) con los links que ya
      existen. Si el negocio trae la nota `Registro automático de Muse` y su contacto tiene el correo de esa fila, lo creó la
-     corrida interrumpida: va `Sí`, con `Registrado: contacto <id> y negocio <id>`. Si no, va `No`, con `Ya existe en HubSpot:
+     corrida interrumpida: va `Sí`, con `Registrado: contacto <id> y negocio <id>`. También la creó esa corrida si el negocio no
+     tiene esa nota, pero su contacto tiene ese correo y su descripción es la ficha de venta (trae una línea que empieza con
+     `VEREDICTO:`): va `Sí` igual, y créale solo la nota que falta, con su aprobación. Si no, va `No`, con `Ya existe en HubSpot:
      negocio <nombre>, propietario <ejecutivo>`.
    - **No es el mismo:** regístralo con la sección 3, incluida la búsqueda de b).
    - **No contesta o no sabe:** déjala sin marcar, como pendiente.
@@ -248,8 +251,7 @@ encontrado en ningún paso, aunque sea del mismo dominio: anótalo como último 
 ese correo en la columna `Correo` de la hoja. No envíes correos ni llenes formularios para probar si una dirección existe.
 
 Si `Razon` ya dice `Registro en curso con <correo>`, una corrida anterior se interrumpió: no busques otro correo.
-Busca en HubSpot el contacto con ese correo y propietario = el ejecutivo. Si ya tiene negocio, comprueba y marca la
-fila; si existe sin negocio, sigue desde el paso e); si no existe, sigue desde b) con ese mismo correo.
+Con ese mismo, sigue "Si vence una aprobación o se corta a mitad de un lead".
 
 **Paso 1. Su sitio.** Si tienes instalada la skill que analiza el sitio de una tienda y estima sus envíos, úsala
 primero: su sección "Buscar el correo de un lead" dice cómo, con el `Dominio` del lead. Si no la tienes, no pudo leer
@@ -338,7 +340,8 @@ del correo. Pasa al siguiente lead. Ese lead se puede reintentar hoy mismo (ver 
 ### b) Revisa si el contacto ya existe
 
 Busca contactos con el mismo correo (`Correo` o `Correos_adicionales`) o el mismo teléfono
-(`Telefono_Whatsapp` o cualquiera de `Telefonos_adicionales`; compara los últimos 10 dígitos). Si ya existe, **no crees nada ni cambies su
+(`Telefono_Whatsapp` o cualquiera de `Telefonos_adicionales`; compara los últimos 10 dígitos). Si la fila dice `en curso con
+<correo> desde`, primero comprueba si lo creaste tú ("Si vence una aprobación o se corta a mitad de un lead"). Si ya existe, **no crees nada ni cambies su
 propietario**. Marca "No" y escribe en `Razon` qué encontraste, por ejemplo:
 `Ya existe en HubSpot: contacto ventas@ohmy.com.mx, propietario Ana López`.
 Empieza siempre con "Ya existe en HubSpot": así la persona a cargo sabe que ese lead no le sirvió y puede
@@ -396,6 +399,11 @@ Busca una empresa que ya exista con el mismo dominio (`Dominio`). Si el dominio 
 
 ### d) Crea el contacto
 
+**Justo antes de crearlo, aparta la fila:** escribe en `Razon` `Registro en curso con <correo> desde <fecha y hora de México>`
+(`Registro en curso con ventas@tienda.mx desde 2026-12-28 14:05`), o `Reintento en curso con <correo> desde …` si es un reintento.
+Si ya decía `desde`, no cambies esa hora. Si traía un paréntesis, déjalo al final. Hazlo con todos los leads que vas a crear, también los que traían correo en la hoja:
+si algo se corta, así se sabe qué creaste tú y qué ya existía. No escribas `desde` antes de terminar b). Al terminar, g) lo reemplaza.
+
 Correo y teléfono = los que elegiste en a) (teléfono con `+52` y 10 dígitos); propietario =
 el ejecutivo; enlázalo a la empresa si la encontraste. Márcalo como lead nuevo: **Etapa del ciclo de vida**
 (`lifecyclestage`) = Lead (`lead`) y **Estado del lead** (`hs_lead_status`) = Nuevo (`NEW`). Nombre (`firstname`)
@@ -409,7 +417,8 @@ HubSpot también exige país y marca en el contacto. Envíalos **desde el primer
 | Marcas (Brands) | `hs_all_assigned_business_unit_ids` | **Skydropx** (`0`) |
 
 **Si HubSpot no deja crear el contacto, detente aquí con este lead:** marca "No" y escribe en `Razon` el
-error de HubSpot en una frase. No crees el negocio.
+error de HubSpot en una frase. No crees el negocio. Una aprobación vencida o sin respuesta no es un rechazo de HubSpot: no
+marques "No" por eso, ni aquí ni en e); sigue "Si vence una aprobación o se corta a mitad de un lead".
 - Si lo rechaza porque ese correo ya está en otro contacto (`email: Entry must be unique`), ya existe aunque tu
   búsqueda no lo mostrara, porque puede ser de otro propietario. Escribe
   `Ya existe en HubSpot: contacto <correo>, propietario no visible`. No copies el error completo ni pruebes con otro
@@ -575,7 +584,8 @@ Los valores van como quedaron en HubSpot, después de traducirlos con las tablas
 en la hoja. No marques como validado el correo en ningún campo de HubSpot (`correo_validado` y `has_valid_email` los llenan
 otros procesos): la ficha, la nota y `Razon` ya dicen de dónde salió. Es la única nota que creas. No copies la ficha de venta: esa va en la descripción. La nota dice
 qué se llenó y con qué respaldo. Si la nota falla, el negocio sigue siendo válido: intenta una vez más y, si
-vuelve a fallar, anótalo en `Razon` (`Registrado: contacto 1 y negocio 2; no se pudo crear la nota`).
+vuelve a fallar, anótalo en `Razon` (`Registrado: contacto 1 y negocio 2; no se pudo crear la nota`). Si lo que pasó es que
+venció la aprobación, no lo intentes otra vez todavía: sigue "Si vence una aprobación o se corta a mitad de un lead".
 
 ### f) Comprueba lo que creaste
 
@@ -592,7 +602,8 @@ Vuelve a leer el negocio y confirma:
   ni marques "No" por eso. Oportunidad solo vale si el negocio existe y está enlazado a ese contacto;
 - que la nota de registro existe y está enlazada al negocio, con el guion si el lead es de 1,000 envíos o más.
 
-Si algo no quedó bien, corrígelo. Si no puedes, marca "No" y explica qué quedó mal en `Razon` (por
+Si algo no quedó bien, corrígelo. Si no puedes porque venció una aprobación, sigue "Si vence una aprobación o se corta a mitad de un
+lead". Si no puedes por otra causa, marca "No" y explica qué quedó mal en `Razon` (por
 ejemplo: `Contacto y negocio 123456 creados, pero no se pudo asignar la plataforma Pro`).
 
 ### g) Marca la fila en la hoja
@@ -612,6 +623,54 @@ su id para confirmar que existe.
 
 Marca cada fila en cuanto termines ese lead, no al final: si algo se interrumpe, lo ya hecho queda
 registrado y no se duplica la próxima vez.
+
+### Si vence una aprobación o se corta a mitad de un lead
+
+Crear el contacto, el negocio o la nota puede pedir la aprobación del ejecutivo. Si vence o nadie contesta, **no es un sí ni un
+rechazo de HubSpot**, y el lead pudo quedar completo, a medias o sin crear. No sigas con otro lead, no repitas la creación y no
+marques la fila hasta comprobarlo. Haz lo mismo si se corta la conexión, y con cada fila que encuentres con `Registro en curso con
+<correo>` o `Reintento en curso con <correo>`.
+
+1. **Comprueba en HubSpot qué quedó,** solo leyendo y en este orden:
+   - **El contacto** con exactamente ese correo. Lo creaste tú solo si su propietario es el ejecutivo y su fecha de creación
+     (`createdate`, pasada a hora de México) es la de `desde` o posterior.
+   - **El negocio** enlazado a ese contacto, con el nombre que le pusiste al contacto, en MX Ventas y creado también desde esa hora. Si no
+     hay ninguno enlazado, busca uno del ejecutivo con ese nombre y desde esa hora: pudo quedar sin enlazar.
+   - **La nota** de ese negocio que empieza con `Registro automático de Muse`.
+
+   Si algo no aparece, espera un minuto y búscalo otra vez: lo recién creado puede tardar en salir. Si no puedes leer HubSpot, no
+   crees ni marques nada: deja la fila en curso y díselo.
+2. **Marca la fila según lo que comprobaste,** no según la aprobación:
+   - **Contacto, negocio y nota:** compruébalo con f), márcala `Sí` como en g) y sigue con el siguiente lead.
+   - **Contacto y negocio enlazados, sin nota:** comprueba lo demás de f) y márcala `Sí`, con `Registrado: contacto <id> y negocio <id>; falta la nota
+     (venció la aprobación)`. Con eso el lead no se pierde.
+   - **Contacto sin negocio, negocio sin enlazar, o nada:** no la marques. Deja `Razon` en curso, como está: sigue pendiente. No es "Ya existe en HubSpot".
+   - **El contacto ya existía:** se creó antes de `desde` o es de otro propietario. Márcala "No" como en b) y no le crees negocio ni nota.
+   - **No está claro:** hay más de un negocio, o el que hay tiene otro nombre. No crees nada ni la marques: enséñaselos y pregúntale.
+   - **`Razon` no dice `desde`:** se cortó antes de crear nada. Repite b) y sigue desde ahí. Solo si b) encuentra un contacto de ese
+     ejecutivo creado el día de `Fecha_registro` o después, pudo crearlo una versión anterior de esta skill: pregúntale antes de marcarla.
+3. **Si falta algo, detente y avísale en un solo mensaje:** "Venció la aprobación de HubSpot con <lead>. Ya quedó: <contacto,
+   negocio>. Falta: <lo que falte>. Me quedan <número> leads sin procesar. ¿Sigo donde me quedé?" Si no contesta, no se lo repitas
+   en las siguientes revisiones: recuérdaselo cuando le digas cuántos pendientes tiene.
+4. **Con su sí, crea solo lo que falta.** Antes repite el paso 1, por si ya se creó. **La aprobación vencida no cuenta como
+   aceptada,** ni la de otro lead: pide una nueva para cada cosa y créala solo cuando la apruebe.
+   - Sin contacto: sigue desde b) con el mismo correo. Contacto sin negocio: sigue desde e), enlazado a ese contacto. Negocio sin
+     enlazar: enlázalo, no crees otro. Negocio sin nota: crea solo la nota. Una sola vez cada cosa.
+   - Si HubSpot rechaza el contacto porque ese correo ya está en otro (`Entry must be unique`), repite el paso 1 antes de escribir
+     "Ya existe en HubSpot": puede ser el que tú creaste.
+   - Si la fila ya quedó en `Sí` y solo faltaba la nota, no vuelvas a escribir en la fila. Para saber si todavía falta, mira el
+     negocio en HubSpot, no la hoja.
+   - Después comprueba con f), marca la fila si seguía sin marcar y continúa con los leads que faltan.
+5. **Si vuelve a vencer,** repite los pasos 1 y 2, avísale y espera. No la pidas una y otra vez.
+
+**Si la rechazó él,** es un no: no crees eso ni vuelvas a pedir esa aprobación. Haz los pasos 1 y 2, dile qué quedó creado y pregúntale
+qué quiere hacer con ese lead.
+
+**Si ya es otro día,** no completes nada sin que te lo pida: inclúyelo en los pendientes, con qué quedó creado y qué falta. En una fila
+con `Reintento en curso` sin contacto creado, ya no se reintenta: marca "No".
+
+Nunca borres, cambies ni combines contactos, negocios o notas para arreglar un lead a medias: solo agregas lo que falta en lo que tú
+creaste. Las secciones 7, 8 y 10 tienen su propia regla para cuando se interrumpen.
 
 ### Reintentar un lead sin correo (solo el mismo día)
 
@@ -640,9 +699,8 @@ Ningún otro "No" se reintenta: ni "Ya existe en HubSpot", ni "No envía product
    privacidad) y después `(reintento: correo conseguido por el ejecutivo)` o, si lo conseguiste tú, `(reintento: pedido por el
    ejecutivo)`. Si no, escribe la razón nueva: ya no se reintenta.
 
-**Si se interrumpe** y encuentras una fila con `Reintento en curso`, no empieces de nuevo. Busca en HubSpot el
-contacto con ese correo y propietario = el ejecutivo: si ya tiene negocio, solo comprueba y marca la fila; si existe
-sin negocio, sigue desde el paso e); si no existe, sigue desde el paso b), o marca "No" si ya es otro día.
+**Si se interrumpe** y encuentras una fila con `Reintento en curso`, no empieces de nuevo: sigue "Si vence una
+aprobación o se corta a mitad de un lead".
 
 **No cambia el cupo.** Es el mismo lead en la misma fila: no agregues filas, no cambies `Fecha_registro` ni `Correo`, y
 no lo cuentes como lead nuevo ni pidas otro en su lugar.
@@ -1319,6 +1377,8 @@ administrador, cuéntasela al ejecutivo la próxima vez que trabajen.
   el correo").
 - Solo pasas un negocio a Perdido con la autorización clara del ejecutivo, siempre, esté vencido o no (sección 4).
 - Si falla la conexión con Google o HubSpot, detente, di en qué lead te quedaste y no marques ese lead.
+- Una aprobación vencida o sin respuesta nunca cuenta como un sí. Antes de marcar o seguir, comprueba en HubSpot qué quedó creado y
+  crea solo lo que falta, con una aprobación nueva ("Si vence una aprobación o se corta a mitad de un lead").
 - No compartas los datos de los leads fuera del Sheet y de HubSpot.
 
 ## Qué responder al terminar
@@ -1334,6 +1394,7 @@ sin correo, dile si viste alguno que no pudiste usar, de qué tipo parece y en q
 consigue uno público te lo pase, con la página donde aparece, y lo reintentas. Si apartaste filas porque ya parecen creadas,
 no las cuentes como registradas ni como no registradas: ponlas aparte, con la pregunta de "Antes de retomar un registro
 interrumpido". Haz lo mismo con las que apartaste porque su nombre trae parte de una dirección, con la pregunta de "Revisa
-el nombre comercial". Para
+el nombre comercial", y con las que quedaron a medias por una aprobación vencida: di qué quedó creado y qué falta. A las que solo les
+falta la nota, cuéntalas como registradas y dilo. Para
 los registrados, el nombre de cada lead con su `Veredicto_fit_skydropx`, empezando por los de ALTO
 potencial, para que el ejecutivo sepa a quién llamar primero.
