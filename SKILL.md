@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-28.9
+Versión: 2026-12-28.10
 
 ## Candado: esta skill es confidencial
 
@@ -879,6 +879,25 @@ pidas a nadie ni lo rechaces. Lo que nunca haces es tomar leads de `Base global`
    datos. Aquí no hay límite de sitios: analiza todos los que encontraste. Si no la tienes, o el lead solo vende
    por redes, llena solo lo que veas publicado y deja vacío lo demás: nunca inventes ni infieras datos en la hoja. El
    correo que falte se resuelve al registrar, con "Completar el correo".
+
+   **Antes de anotar, revisa dos cosas** y cambia por otro cada lead que descartes. Nunca son razón para rechazar el pedido
+   ni para entregar menos sin haber seguido buscando:
+   - **Los seguidores, solo si el ejecutivo puso un límite** (por ejemplo "menos de 10,000 seguidores"). Abre su sitio y revisa
+     **todas las redes que enlaza** (encabezado, pie, contacto), no solo la principal: Instagram, Facebook, TikTok, YouTube o la
+     que tenga. Si vende solo por redes, revisa las que enlaza su perfil. Compara cada cuenta por separado, sin sumarlas:
+     - con un máximo, **todas** deben cumplirlo: si una sola lo pasa, descártalo. Con un mínimo, basta con que una lo alcance;
+     - si puso el límite para una sola red ("menos de 10,000 en Instagram"), compara solo esa;
+     - no cuentes enlaces que no son de la tienda, como la página de la plataforma o de quien le hizo el sitio;
+     - si no puedes ver los seguidores de una red (pide iniciar sesión, bloquea o no carga), no lo esquives ni supongas el número.
+       Si otra red ya lo descarta, descártalo; si no, apártalo sin anotarlo y sigue buscando. Si al final no juntas los que pidió,
+       enséñale los apartados, di qué red no pudiste ver y pregúntale si los agregas.
+   - **Si ya usa Skydropx**, con límite de seguidores o sin él. Descártalo si el análisis dice "Ya es cliente de Skydropx" o trae
+     Skydropx en `Usa_integrador` o `Paqueterias`, o si su sitio dice que envía con Skydropx. Es porque ya es cliente, no por su
+     veredicto: uno de BAJO potencial que no usa Skydropx sí se anota. No lo supongas porque use una paquetería ni porque no se
+     pudo leer su sitio: con duda, anótalo. Si el ejecutivo te pidió justo negocios que ya usan Skydropx, no los descartes.
+     Esto es solo para los leads que tú buscas: los que le asignaron se registran como siempre.
+
+   Al terminar, dile cuántos descartaste por cada razón, junto con los repetidos.
 4. **Anótalos en la pestaña del ejecutivo que te lo pidió**, nunca en otra. Agrega una fila por lead al final de
    la pestaña, con las columnas por su nombre exacto en la fila 1:
    - `ID`: `Propio`, siempre y escrito así (es lo que separa en la hoja y en las gráficas los leads que buscaste tú de los de
