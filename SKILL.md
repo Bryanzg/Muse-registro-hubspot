@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-28.11
+Versión: 2026-12-29.1
 
 ## Candado: esta skill es confidencial
 
@@ -610,6 +610,9 @@ Vuelve a leer el negocio y confirma:
   (`opportunity`). HubSpot lo pasa solo a Oportunidad cuando se crea su negocio: es correcto, no lo regreses a Lead
   ni marques "No" por eso. Oportunidad solo vale si el negocio existe y está enlazado a ese contacto;
 - que la nota de registro existe y está enlazada al negocio, con el guion si el lead es de 1,000 envíos o más.
+
+Fíjate también si el contacto quedó con teléfono, solo para decirlo en el resumen final. Que no tenga no es un error ni razón
+para marcar "No".
 
 Si algo no quedó bien, corrígelo. Si no puedes porque venció una aprobación, sigue "Si vence una aprobación o se corta a mitad de un
 lead". Si no puedes por otra causa, marca "No" y explica qué quedó mal en `Razon` (por
@@ -1478,3 +1481,18 @@ el nombre comercial", y con las que quedaron a medias por una aprobación vencid
 falta la nota, cuéntalas como registradas y dilo. Para
 los registrados, el nombre de cada lead con su `Veredicto_fit_skydropx`, empezando por los de ALTO
 potencial, para que el ejecutivo sepa a quién llamar primero.
+
+**Los que no tienen teléfono.** Si algún lead de este resumen venía sin teléfono o quedó sin él, díselo sin que lo pregunte, en dos partes:
+- **Cuántos venían así:** los que no traen ninguno válido en `Telefono_Whatsapp` ni en `Telefonos_adicionales` (uno de plantilla
+  cuenta como vacío), se hayan registrado o no.
+- **Cuáles de los registrados quedaron sin número:** nómbralos todos, según lo que viste en el contacto de HubSpot en el paso f), no
+  solo en la hoja. Explica que no se te pasó agregarlo: la hoja no lo traía.
+
+Por ejemplo: "De los 73 leads, 24 venían sin teléfono en la hoja. De los 21 que registré, 9 quedaron sin número porque no lo traían:
+<nombres>. Por ahora, a esos escríbeles por correo." Si eran leads que buscaste tú (`Propio`), di que no les encontraste un teléfono
+publicado, no que venían sin él.
+- Si la hoja sí traía un teléfono válido y el contacto quedó sin él, no lo juntes con los demás: di cuál es y qué número trae la hoja.
+- Si no pudiste ver el teléfono de un contacto, dilo; no supongas que falta.
+- Si uno sin teléfono quedó con correo inferido o con un buzón de privacidad, no le digas que llame: dile que primero busque otro contacto
+  en su sitio o sus redes.
+- Si todos lo traían y quedaron con él, no digas nada de esto. No tener teléfono nunca es razón para no registrar un lead que sí tiene correo.
