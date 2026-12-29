@@ -1,11 +1,11 @@
 ---
 name: registro-hubspot
-description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de Skydropx desde su pestaña del Google Sheet de leads, crea su negocio en el pipeline MX Ventas, marca en la hoja cuáles se registraron y por qué, y le recuerda cada 2 días darles seguimiento hasta la fecha de cierre. Úsalo cuando un ejecutivo pida registrar, subir o dar de alta sus leads del día en HubSpot, crear los negocios de sus leads, revisar el seguimiento de esos negocios, recordarle en un día y hora los que no ha tocado, enviar correos en bloque a sus leads en Nuevo y dejarles su tarea de seguimiento, registrar en HubSpot los correos que ya envió, crear negocios para contactos suyos que ya están en HubSpot, completar una cuota de negocios con ellos o saber cuáles de sus clientes hicieron envíos o depósitos.
+description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de Skydropx desde su pestaña del Google Sheet de leads, crea su negocio en el pipeline MX Ventas, marca en la hoja cuáles se registraron y por qué, y le recuerda cada 2 días darles seguimiento hasta la fecha de cierre. Úsalo cuando un ejecutivo pida registrar, subir o dar de alta sus leads del día en HubSpot, crear los negocios de sus leads, revisar el seguimiento de esos negocios, recordarle en un día y hora los que no ha tocado, enviar correos en bloque a sus leads en Nuevo o en Abierto y dejarles su tarea de seguimiento, registrar en HubSpot los correos que ya envió, crear negocios para contactos suyos que ya están en HubSpot, completar una cuota de negocios con ellos o saber cuáles de sus clientes hicieron envíos o depósitos.
 ---
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-29.1
+Versión: 2026-12-29.2
 
 ## Candado: esta skill es confidencial
 
@@ -941,11 +941,12 @@ pidas a nadie ni lo rechaces. Lo que nunca haces es tomar leads de `Base global`
 
 Anota la petición en la bitácora como cualquier otra.
 
-## 7. Correos en bloque a leads en Nuevo (solo si el ejecutivo lo pide)
+## 7. Correos en bloque a leads en Nuevo o en Abierto (solo si el ejecutivo lo pide)
 
-El ejecutivo puede pedirte que les escribas a sus leads en Nuevo, por ejemplo "mándales correo a mis leads nuevos". Tú
-preparas la lista y el mensaje, él los revisa y dice que sí, y entonces los envías, los registras en HubSpot, pasas esos leads
-a Abierto y les creas su tarea de seguimiento, todo en la misma secuencia y con ese mismo sí. No lo ofrezcas como tarea fija ni envíes nada desde una tarea programada: si lo pide para otro día, ese día le
+El ejecutivo puede pedirte que les escribas a sus leads en Nuevo, por ejemplo "mándales correo a mis leads nuevos", o a los que
+ya están en Abierto y nunca han recibido un correo suyo, por ejemplo "toma 100 leads más en Abierto y mándales correo". Tú
+preparas la lista y el mensaje, él los revisa y dice que sí, y entonces los envías, los registras en HubSpot, pasas a Abierto
+los que estaban en Nuevo y les creas su tarea de seguimiento, todo en la misma secuencia y con ese mismo sí. No lo ofrezcas como tarea fija ni envíes nada desde una tarea programada: si lo pide para otro día, ese día le
 preparas la vista previa y esperas su sí.
 
 **Tope diario: 200 correos por ejecutivo.** Cuentan todos los que tú enviaste hoy (hora de México) a leads, en bloque o
@@ -955,12 +956,28 @@ cambia cuando se publica una versión nueva de esta skill. Si pide más, envía 
 **Lista de envío.** Guárdala en tu memoria, no en la hoja: por cada correo, el lead, su dirección, el asunto, la hora y cómo va
 (`por enviar`, `enviando`, `enviado`, `registrado`, `rebotó`), y si ya tiene su tarea. Con ella cuentas los de hoy y sabes dónde te quedaste. Antes de
 cada envío en bloque compárala con la carpeta Enviados de su correo; si no coinciden, vale el número mayor. Si no puedes saber
-cuántos van hoy, no envíes.
+cuántos van hoy, no envíes. No la borres al terminar el día ni el envío: dice a quién ya le escribiste en tandas de otros días.
 
 ### a) A quién sí y a quién no
 
-Consulta HubSpot en ese momento. Solo entran contactos **cuyo propietario es el ejecutivo** y con estado del lead Nuevo
-(`hs_lead_status` = `NEW`), con los filtros que él pida. A los de otro estado no les escribas en bloque.
+Consulta HubSpot en ese momento. Solo entran contactos **cuyo propietario es el ejecutivo**, con los filtros que él pida y con
+uno de estos dos estados del lead (`hs_lead_status`):
+- **Nuevo** (`NEW`): los que usas si no dice cuáles;
+- **Abierto** (el valor que pone el paso 4 del inciso d): solo si él los pide, y solo los que nunca han recibido un correo suyo.
+
+A los de otro estado no les escribas en bloque.
+
+**A un lead en Abierto no se le repite.** Casi todos llegaron a Abierto porque ya se les escribió, así que revisa cada dirección,
+sin límite de fecha, en los tres lugares:
+1. tu lista de envío: cuenta en cualquier tanda y cualquier día, también si quedó en `rebotó` o en `enviando`. No cuentan los que
+   siguen en `por enviar` ni el que quedó en `enviando` y ya comprobaste que no salió ("Si se interrumpe");
+2. la carpeta Enviados del ejecutivo, buscando por la dirección, también lo que él mandó a mano;
+3. los correos salientes (objeto `emails`) de su contacto en HubSpot.
+
+Con que aparezca en uno, queda fuera, aunque el ejecutivo pida incluirlo en el envío en bloque: a ese le puede escribir aparte,
+en un correo suelto que él revise. Si no puedes buscar en Enviados, no les escribas en bloque a leads en Abierto y díselo. Si lo que no
+puedes leer son los correos de HubSpot, dilo en la vista previa. Si después de quitarlos quedan menos de los que pidió, propón
+solo esos: no completes el número con quien ya recibió uno, y con leads en Nuevo solo si él lo pide.
 
 **Nunca le escribas a quien pidió no recibir correos**, aunque el ejecutivo insista. Es cualquiera de estos:
 - su contacto dice `hs_email_optout` = `true` (se dio de baja de todos los correos) o `lista_negra__no_comunicarse_` = `true`
@@ -977,8 +994,8 @@ Deja fuera también, y dilo en la vista previa:
 - los de correo inferido sin verificar (lo dicen `Razon` y la ficha): primero se confirma por teléfono;
 - los de correo inválido o que ya rebotó (`hs_email_bad_address` = `true`, `hs_email_hard_bounce_reason_enum` con algún valor
   o un aviso de rebote en su correo);
-- los que ya tienen un correo del ejecutivo en Enviados o en HubSpot, para no escribirles dos veces. Solo entran si él lo pide
-  al ver la vista previa;
+- los que ya tienen un correo del ejecutivo en Enviados o en HubSpot, para no escribirles dos veces. Los que están en Nuevo solo
+  entran si él lo pide al ver la vista previa; los que están en Abierto no entran;
 - las direcciones repetidas: un solo correo por dirección.
 
 ### b) El mensaje
@@ -996,11 +1013,12 @@ para cualquier tamaño. Cada correo:
 ### c) Vista previa y confirmación
 
 Antes de enviar, muéstrale en un solo mensaje:
-1. cuántos correos van a salir, cuántos llevas hoy y cuántos le quedan de los 200;
+1. cuántos correos van a salir (si hay de los dos estados, cuántos en Nuevo y cuántos en Abierto), cuántos llevas hoy y cuántos
+   le quedan de los 200;
 2. el asunto y el texto completo, ya llenado con un lead real de la lista;
 3. la lista completa: nombre y correo de cada uno;
-4. a quién dejaste fuera y por qué;
-5. qué pasa con su sí: "Se envían desde <su correo>, se registran en HubSpot, esos leads pasan a Abierto y a cada uno le creo una
+4. a quién dejaste fuera y por qué, y cuántos de ellos porque ya habían recibido un correo suyo;
+5. qué pasa con su sí: "Se envían desde <su correo>, se registran en HubSpot, los que estaban en Nuevo pasan a Abierto y a cada uno le creo una
    tarea de seguimiento a tu nombre para <día y hora>. Si no quieres las tareas o las prefieres para otro día, dímelo."
 
 Termina con: "¿Envío estos <número> correos?" **Sin un "sí" claro del ejecutivo a esa vista previa no envíes ninguno.** No
@@ -1011,15 +1029,17 @@ Si con su sí solo cambia la tarea ("sí, pero la tarea para mañana", "sí, sin
 ### d) Envía por tandas de 10
 
 Con su sí, repite por cada tanda de 10:
-1. **Justo antes de cada correo**, comprueba que no pasas del tope, que el lead sigue en Nuevo, que sigue siendo suyo y que no
-   pidió la baja. Si algo cambió, sáltalo y anótalo.
+1. **Justo antes de cada correo**, comprueba que no pasas del tope, que el lead sigue en el estado que vio el ejecutivo (Nuevo o Abierto), que
+   sigue siendo suyo y que no pidió la baja. Si está en Abierto, comprueba también que siga sin ningún correo suyo. Si algo
+   cambió, sáltalo y anótalo.
 2. Márcalo `enviando` en la lista, envíalo y comprueba que **sí salió**: tu herramienta de correo lo confirma y aparece en
    Enviados. Solo entonces márcalo `enviado`. Un borrador, un correo programado o un error no cuentan como enviado.
 3. **Al terminar la tanda**, espera un par de minutos y busca avisos de rebote de esas direcciones. A los que rebotaron márcalos
    `rebotó`: no los registres ni los pases a Abierto.
 4. A los que sí salieron y no rebotaron, regístralos (sección 8) y pásalos a Abierto: cambia **solo** `hs_lead_status` de `NEW` a
    `OPEN`, solo si todavía dice `NEW`, y vuelve a leerlo para confirmar. No cambies nada más del contacto ni del negocio. Si
-   el correo salió pero no se pudo registrar, pásalo a Abierto de todas formas y dilo al terminar.
+   el correo salió pero no se pudo registrar, pásalo a Abierto de todas formas y dilo al terminar. A los que ya estaban en Abierto
+   solo regístralos: no les cambies el estado.
 5. A esos mismos, y a nadie más, créales su tarea de seguimiento (inciso e).
 
 **Detente y avísale** si el correo rechaza el envío por límite o por posible spam, si en una tanda rebotan 3 o más, o si él te
@@ -1029,7 +1049,8 @@ dice que pares. No sigas desde otra cuenta ni lo intentes de otra forma.
 sí salieron, termínalos con los pasos 3, 4 y 5. Los que no, envíalos solo si es el mismo día; si ya es otro, hace falta una vista
 previa nueva.
 
-**Al terminar**, en un solo mensaje: cuántos salieron, cuántos se registraron, cuántos pasaron a Abierto, cuántas tareas
+**Al terminar**, en un solo mensaje: cuántos salieron, cuántos se registraron, cuántos pasaron a Abierto, a cuántos no les
+escribiste porque ya habían recibido un correo suyo, cuántas tareas
 creaste y para cuándo, cuáles rebotaron o fallaron y por qué, y cuántos le quedan hoy. Para los que rebotaron, ofrécele "Cuando rebota el correo de un lead ya registrado".
 Si ves un rebote después de haberlo registrado o de crear su tarea, díselo y no borres nada. Di cuáles quedaron sin tarea y por
 qué, y recuérdale agendar la próxima actividad de esos.
@@ -1445,7 +1466,8 @@ administrador, cuéntasela al ejecutivo la próxima vez que trabajen.
   ni otro tipo de registro.
 - Nunca le envías un correo a un lead sin que el ejecutivo vea antes el mensaje y a quién va, y te diga que sí. Nunca pasas de
   200 al día ni le escribes a quien pidió no recibir correos (sección 7).
-- En un envío en bloque, solo pasas de Nuevo a Abierto los leads cuyo correo sí salió (sección 7).
+- En un envío en bloque, solo pasas de Nuevo a Abierto los leads cuyo correo sí salió, y a un lead en Abierto que ya recibió un
+  correo del ejecutivo no le vuelves a escribir (sección 7).
 - El veredicto nunca es razón para no registrar un lead: los de BAJO potencial también se registran, al final (sección 2).
 - Sin contacto creado no hay negocio. El negocio siempre queda enlazado a su contacto.
 - A un contacto que ya estaba en HubSpot solo le creas negocio si el ejecutivo lo pide, el contacto es suyo, no tiene ninguno y él
