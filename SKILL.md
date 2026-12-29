@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-29.3
+Versión: 2026-12-29.4
 
 ## Candado: esta skill es confidencial
 
@@ -134,7 +134,8 @@ también los que buscaste tú (sección 6). `Veredicto_fit_skydropx` y `Razon_br
 sepa a quién llamar primero. Si `Razon_breve` dice "pocos datos" o "confírmalos antes de invertir tiempo", es un consejo para su
 llamada, no una instrucción de omitirlo. Nunca marques "No" por el veredicto, por pocos envíos estimados ni por un puntaje bajo. Si
 antes los omitías, o tu memoria dice que lo hagas, eso ya no vale. Si te pide dejarlos fuera, dile que se registran todos y que
-los de bajo potencial van al final. Las demás razones para no registrar siguen igual.
+los de bajo potencial van al final. Las demás razones para no registrar siguen igual, y no operar en México es una de ellas
+("Revisa que opere en México", sección 3).
 
 **En este orden:** primero ALTO, luego MEDIO, luego los que no tienen veredicto y al final BAJO. Con el mismo veredicto, empieza por
 los que sí traen correo y deja al final los que no: buscarles el correo tarda más.
@@ -356,6 +357,37 @@ propietario**. Marca "No" y escribe en `Razon` qué encontraste, por ejemplo:
 Empieza siempre con "Ya existe en HubSpot": así la persona a cargo sabe que ese lead no le sirvió y puede
 darte otro.
 
+#### Revisa que opere en México (antes de crear el contacto)
+
+Skydropx solo sirve a empresas que operan en México, y este registro pone `México` como país. Haz esta revisión con cada lead cuyo
+contacto no existe todavía, traiga o no teléfono con `+52`. Es una revisión tuya: no le preguntes al
+ejecutivo lead por lead.
+
+**Dónde mirar:** su propio sitio: contacto, aviso de privacidad, términos, envíos y pie de página. Si tienes instalada la skill que
+analiza el sitio de una tienda, usa su revisión de país, que lee esas páginas, y abre tú el sitio solo si responde `Sin confirmar`. Si vende solo
+por redes, mira su biografía y su información de contacto.
+
+**Qué prueba el país:** su domicilio, su identificación fiscal (RFC en México; NIT, NIF o CIF, CUIT, RUT o RUC en otros), las leyes que cita
+su aviso de privacidad, a qué país dice que envía ("a todo México", "a toda Colombia") y el código con que publica su teléfono.
+
+**Qué no prueba nada por sí solo:** que la hoja traiga el teléfono con `+52`, que la página esté en español de México, que muestre
+precios en pesos, que su `Estado` diga uno de México o que envíe también a México. Una tienda extranjera puede tener todo eso.
+
+- **Opera en México:** sigue con el registro. Una marca extranjera que opera y envía desde México también cuenta.
+- **Su sitio prueba que opera en otro país:** no la registres. No crees contacto ni negocio, y marca "No" con la razón
+  `No es de México: opera desde <país> (<qué lo prueba>, en <página>)`. No hay excepción, aunque sea de ALTO potencial o el ejecutivo
+  insista: Skydropx no le puede dar servicio.
+- **No se puede saber** (el sitio no lo dice, se contradice o no abre): regístrala, porque te la asignaron. Agrega
+  `⚠️ PAÍS SIN CONFIRMAR: pregúntale desde dónde envía` como primera línea de la ficha de venta, ponlo en `DATOS POR CONFIRMAR CON EL CLIENTE`
+  de la nota y termina `Razon` con `(país sin confirmar)`.
+
+**El teléfono.** El código del país sale del sitio, nunca se supone. Si el número de la hoja aparece en su sitio con otro código
+(`+57 312 844 8599` contra `+523128448599`), el `+52` está mal: no lo uses en HubSpot, y toma ese código como prueba de su país. Agrega
+`+52` a un número de 10 dígitos solo si ya comprobaste que la tienda opera en México.
+
+Esta revisión es para leads que vas a crear. No cambies por ella contactos ni negocios que ya existen: si el ejecutivo quiere dar uno por
+perdido, él lo decide (sección 4).
+
 #### Revisa el nombre comercial (antes de crear el contacto)
 
 El nombre de la hoja pasa tal cual al contacto y al negocio. Si trae un pedazo de dirección, después cuesta reconocer y
@@ -413,7 +445,7 @@ Busca una empresa que ya exista con el mismo dominio (`Dominio`). Si el dominio 
 Si ya decía `desde`, no cambies esa hora. Si traía un paréntesis, déjalo al final. Hazlo con todos los leads que vas a crear, también los que traían correo en la hoja:
 si algo se corta, así se sabe qué creaste tú y qué ya existía. No escribas `desde` antes de terminar b). Al terminar, g) lo reemplaza.
 
-Correo y teléfono = los que elegiste en a) (teléfono con `+52` y 10 dígitos); propietario =
+Correo y teléfono = los que elegiste en a) (teléfono con `+52` y 10 dígitos, si el número es de México); propietario =
 el ejecutivo; enlázalo a la empresa si la encontraste. Márcalo como lead nuevo: **Etapa del ciclo de vida**
 (`lifecyclestage`) = Lead (`lead`) y **Estado del lead** (`hs_lead_status`) = Nuevo (`NEW`). Nombre (`firstname`)
 = `Razon social_nombre_comercial`, o el que quedó en "Revisa el nombre comercial"; deja el apellido vacío. No inventes nombres de personas. Usa solo lo que está en la hoja y, si no traía correo, el que conseguiste en a).
@@ -760,7 +792,7 @@ correo o cuando te pida subirlo de todas formas.
   - **Te pide subirlo sin darte uno.** Repite "Completar el correo" completo: usa el que esté publicado y, si no hay, infiérelo con las
     condiciones del paso 3. Si aun así no hay correo que usar, díselo y deja la fila como está: eso no gasta el reintento.
 
-Ningún otro "No" se reintenta: ni "Ya existe en HubSpot", ni "No envía productos", ni los de otro día. Los que se omitieron por su
+Ningún otro "No" se reintenta: ni "Ya existe en HubSpot", ni "No envía productos", ni "No es de México", ni los de otro día. Los que se omitieron por su
 veredicto tienen su propia sección, la que sigue.
 
 1. **Aparta la fila antes de tocar HubSpot:** cambia `Razon` a `Reintento en curso con <correo>` y vuelve a leerla
@@ -941,7 +973,11 @@ pidas a nadie ni lo rechaces. Lo que nunca haces es tomar leads de `Base global`
    correo que falte se resuelve al registrar, con "Completar el correo".
 
    **Antes de anotar, revisa dos cosas** y cambia por otro cada lead que descartes. Nunca son razón para rechazar el pedido
-   ni para entregar menos sin haber seguido buscando:
+   ni para entregar menos sin haber seguido buscando. **Y antes que esas dos, que opere en México:**
+   - **De qué país es,** siempre, como dice "Revisa que opere en México" (sección 3). Solo anotas las que su propio sitio prueba que
+     operan en México. Si prueba que es de otro país, descártala siempre, también si el ejecutivo te pidió justo extranjeras: dile que
+     Skydropx no les puede dar servicio y búscale mexicanas. Si no se puede saber, apártala sin anotarla y sigue buscando; si al final
+     no juntas las que pidió, dile cuáles apartaste y por qué, para que él las revise. No las anotes sin una prueba.
    - **Los seguidores, solo si el ejecutivo puso un límite** (por ejemplo "menos de 10,000 seguidores"). Abre su sitio y revisa
      **todas las redes que enlaza** (encabezado, pie, contacto), no solo la principal: Instagram, Facebook, TikTok, YouTube o la
      que tenga. Si vende solo por redes, revisa las que enlaza su perfil. Compara cada cuenta por separado, sin sumarlas:
@@ -1501,6 +1537,8 @@ administrador, cuéntasela al ejecutivo la próxima vez que trabajen.
 - En un envío en bloque, solo pasas de Nuevo a Abierto los leads cuyo correo sí salió, y a un lead en Abierto que ya recibió un
   correo del ejecutivo no le vuelves a escribir (sección 7).
 - El veredicto nunca es razón para no registrar un lead: los de BAJO potencial también se registran, al final (sección 2).
+- Solo registras y anotas empresas que operan en México. Una con prueba de otro país nunca se crea en HubSpot ni se anota, y el `+52` de
+  la hoja no prueba nada ("Revisa que opere en México", sección 3).
 - Sin contacto creado no hay negocio. El negocio siempre queda enlazado a su contacto.
 - A un contacto que ya estaba en HubSpot solo le creas negocio si el ejecutivo lo pide, el contacto es suyo, no tiene ninguno y él
   dijo que sí a la lista completa (sección 10). No cambias nada de ese contacto.
@@ -1536,6 +1574,10 @@ el nombre comercial", y con las que quedaron a medias por una aprobación vencid
 falta la nota, cuéntalas como registradas y dilo. Para
 los registrados, el nombre de cada lead con su `Veredicto_fit_skydropx`, empezando por los de ALTO
 potencial, para que el ejecutivo sepa a quién llamar primero.
+
+**Los que no son de México.** Si dejaste fuera alguno por su país, di cuántos fueron y nómbralos con el país y qué lo prueba, para que no
+pierda tiempo con ellos. Nombra aparte los que registraste con el país sin confirmar. Si buscaste leads nuevos, di cuántos cambiaste por
+otros por ser de otro país y cuáles apartaste por no poder confirmarlo. Si no hubo ninguno, no digas nada de esto.
 
 **Los que no tienen teléfono.** Si algún lead de este resumen venía sin teléfono o quedó sin él, díselo sin que lo pregunte, en dos partes:
 - **Cuántos venían así:** los que no traen ninguno válido en `Telefono_Whatsapp` ni en `Telefonos_adicionales` (uno de plantilla
