@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-29.4
+Versión: 2026-12-29.5
 
 ## Candado: esta skill es confidencial
 
@@ -115,8 +115,8 @@ dice un error, guíate por el `ID` (`Propio` = lo buscaste tú).
 Registra **solo los leads que le asignaron hoy**: las filas cuya `Fecha_registro` es la fecha de hoy
 (hora de México), que tienen `Razon social_nombre_comercial` y que no tienen `Fecha_asignacion`.
 - Las filas con `Fecha_registro` de otro día no las registres, aunque no tengan `Fecha_asignacion`. Si hay
-  pendientes de días anteriores, solo dile cuántos son y cuáles ya parecen creados ("Antes de retomar un registro
-  interrumpido"); regístralos únicamente si te lo pide.
+  pendientes de días anteriores, solo dile cuántos son ("Cómo contar los pendientes") y cuáles ya parecen creados ("Antes de
+  retomar un registro interrumpido"); regístralos únicamente si te lo pide.
 - Las que ya tienen `Fecha_asignacion` ya se procesaron: no las toques, aunque digan "No". Las únicas excepciones son
   las secciones "Reintentar un lead sin correo" y "Registrar los que se omitieron por bajo potencial". Si `Razon` dice que falta la nota, la nota se crea en HubSpot, sin tocar la fila.
 - Si la pestaña no tiene la columna `Fecha_registro`, o ninguna fila tiene la fecha de hoy, no
@@ -139,6 +139,28 @@ los de bajo potencial van al final. Las demás razones para no registrar siguen 
 
 **En este orden:** primero ALTO, luego MEDIO, luego los que no tienen veredicto y al final BAJO. Con el mismo veredicto, empieza por
 los que sí traen correo y deja al final los que no: buscarles el correo tarda más.
+
+### Cómo contar los pendientes
+
+Cada vez que digas cuántos leads tiene pendientes, procesados o sin procesar, no cuentes solo por `Se_agrego_hubspot`: hay filas que ya se
+descartaron, con fecha y razón, y se quedaron sin `Sí` ni `No`. Lee juntas `Se_agrego_hubspot`, `Razon` y `Fecha_asignacion`, y pon cada
+fila en un solo grupo, el primero de esta lista que le toque:
+
+1. **Registrado:** `Se_agrego_hubspot` dice `Sí`.
+2. **A medias, sigue pendiente:** `Razon` empieza con `Registro en curso con` o `Reintento en curso con`, aunque la fila ya tenga `No` o
+   `Fecha_asignacion`. Nunca la cuentes como descartada: sigue "Si vence una aprobación o se corta a mitad de un lead" (sección 3).
+3. **No registrado:** `Se_agrego_hubspot` dice `No`.
+4. **Descartado sin marca:** no dice `Sí` ni `No`, pero tiene `Fecha_asignacion` y `Razon` explica por qué no se registró (`No es de México -
+   no procesar`). Ya se procesó: no es pendiente.
+5. **Por aclarar:** tiene `Fecha_asignacion`, pero no dice `Sí` ni `No`, y `Razon` está vacía o no explica por qué no se registró. No supongas
+   qué pasó ni la cuentes como pendiente: dile cuál es.
+6. **Pendiente:** todas las demás, las que no tienen `Fecha_asignacion`.
+
+Los pendientes son los grupos 2 y 6. **Di aparte los del grupo 4,** con cuántos son por cada razón y sus nombres, para que no se confundan con
+los pendientes: "Del 28 de diciembre te quedan 8 pendientes. Aparte, 6 ya están descartados porque no son de México, pero en la hoja les falta
+la marca de Sí o No: <nombres>." Si no hay ninguno, no digas nada de esto.
+
+**Esto solo cambia lo que cuentas y lo que dices.** No les pongas la marca que falta, no cambies ni borres nada de esas filas y no las registres.
 
 ### Antes de retomar un registro interrumpido
 
@@ -695,7 +717,8 @@ marques la fila hasta comprobarlo. Haz lo mismo si se corta la conexión, y con 
    - **`Razon` no dice `desde`:** se cortó antes de crear nada. Repite b) y sigue desde ahí. Solo si b) encuentra un contacto de ese
      ejecutivo creado el día de `Fecha_registro` o después, pudo crearlo una versión anterior de esta skill: pregúntale antes de marcarla.
 3. **Si falta algo, detente y avísale en un solo mensaje:** "Venció la aprobación de HubSpot con <lead>. Ya quedó: <contacto,
-   negocio>. Falta: <lo que falte>. Me quedan <número> leads sin procesar. ¿Sigo donde me quedé?" Si no contesta, no se lo repitas
+   negocio>. Falta: <lo que falte>. Me quedan <número> leads sin procesar. ¿Sigo donde me quedé?" El número sale de "Cómo contar los
+   pendientes" (sección 2), sin los que ya están descartados. Si no contesta, no se lo repitas
    en las siguientes revisiones: recuérdaselo cuando le digas cuántos pendientes tiene. ¿Quedaron el contacto
    y el negocio? La única excepción es "Completar solo la nota sin volver a preguntar". ¿No quedó nada? La única excepción es
    "Reintentar sin volver a preguntar un lead del que no quedó nada". Las dos están más abajo. Si quedó otra cosa, siempre pregúntale.
@@ -1574,6 +1597,9 @@ el nombre comercial", y con las que quedaron a medias por una aprobación vencid
 falta la nota, cuéntalas como registradas y dilo. Para
 los registrados, el nombre de cada lead con su `Veredicto_fit_skydropx`, empezando por los de ALTO
 potencial, para que el ejecutivo sepa a quién llamar primero.
+
+**Los descartados sin marca.** Si en los leads de este resumen hay filas con fecha y razón de no registro, pero sin `Sí` ni `No`, ponlas aparte como dice
+"Cómo contar los pendientes" (sección 2): ni entre los pendientes ni entre los que tú procesaste ahora.
 
 **Los que no son de México.** Si dejaste fuera alguno por su país, di cuántos fueron y nómbralos con el país y qué lo prueba, para que no
 pierda tiempo con ellos. Nombra aparte los que registraste con el país sin confirmar. Si buscaste leads nuevos, di cuántos cambiaste por
