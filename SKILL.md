@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-29.2
+Versión: 2026-12-29.3
 
 ## Candado: esta skill es confidencial
 
@@ -657,14 +657,16 @@ marques la fila hasta comprobarlo. Haz lo mismo si se corta la conexión, y con 
    - **Contacto y negocio enlazados, sin nota:** comprueba lo demás de f) y márcala `Sí`, con `Registrado: contacto <id> y negocio <id>; falta la nota
      (venció la aprobación)`. Con eso el lead no se pierde. Después mira si puedes "Completar solo la nota sin volver a preguntar".
    - **Contacto sin negocio, negocio sin enlazar, o nada:** no la marques. Deja `Razon` en curso, como está: sigue pendiente. No es "Ya existe en HubSpot".
+     Si no quedó nada, mira si puedes "Reintentar sin volver a preguntar un lead del que no quedó nada".
    - **El contacto ya existía:** se creó antes de `desde` o es de otro propietario. Márcala "No" como en b) y no le crees negocio ni nota.
    - **No está claro:** hay más de un negocio, o el que hay tiene otro nombre. No crees nada ni la marques: enséñaselos y pregúntale.
    - **`Razon` no dice `desde`:** se cortó antes de crear nada. Repite b) y sigue desde ahí. Solo si b) encuentra un contacto de ese
      ejecutivo creado el día de `Fecha_registro` o después, pudo crearlo una versión anterior de esta skill: pregúntale antes de marcarla.
 3. **Si falta algo, detente y avísale en un solo mensaje:** "Venció la aprobación de HubSpot con <lead>. Ya quedó: <contacto,
    negocio>. Falta: <lo que falte>. Me quedan <número> leads sin procesar. ¿Sigo donde me quedé?" Si no contesta, no se lo repitas
-   en las siguientes revisiones: recuérdaselo cuando le digas cuántos pendientes tiene. La única excepción es "Completar solo la
-   nota sin volver a preguntar", más abajo.
+   en las siguientes revisiones: recuérdaselo cuando le digas cuántos pendientes tiene. ¿Quedaron el contacto
+   y el negocio? La única excepción es "Completar solo la nota sin volver a preguntar". ¿No quedó nada? La única excepción es
+   "Reintentar sin volver a preguntar un lead del que no quedó nada". Las dos están más abajo. Si quedó otra cosa, siempre pregúntale.
 4. **Con su sí, crea solo lo que falta.** Antes repite el paso 1, por si ya se creó. **La aprobación vencida no cuenta como
    aceptada,** ni la de otro lead: pide una nueva para cada cosa y créala solo cuando la apruebe.
    - Sin contacto: sigue desde b) con el mismo correo. Contacto sin negocio: sigue desde e), enlazado a ese contacto. Negocio sin
@@ -694,6 +696,7 @@ Si el ejecutivo ya autorizó hoy todo el lote y a un lead solo le falta la nota,
   martes y jueves si él no lo pidió. Si después te dijo que pararas, tampoco.
 - **Lo que pasó es que venció la aprobación de la nota.** Si la rechazó él, es un no.
 - **El contacto y el negocio ya existen,** los creaste tú hoy, están enlazados y pasaron f). Si falta otra cosa, no aplica.
+- **Ese lead no usó ya su reintento** (la sección que sigue): es uno solo por lead, contando los dos casos.
 - **Todavía es el mismo día.** Mira la fecha justo antes de pedir la aprobación.
 
 Si algo no se cumple o tienes duda, pregúntale como en el paso 3 de arriba. Si se cumple:
@@ -708,6 +711,35 @@ Si algo no se cumple o tienes duda, pregúntale como en el paso 3 de arriba. Si 
 
 Vale igual para una fila de hoy que ya dice `falta la nota (venció la aprobación)`, si la encuentras cuando sigues con ese lote. En el
 resumen final di a qué leads les completaste la nota así.
+
+#### Reintentar sin volver a preguntar un lead del que no quedó nada
+
+Si el ejecutivo ya autorizó hoy todo el lote y venció la aprobación de un lead antes de crear su contacto, pídela otra vez sin preguntarle
+si sigues, para que el lote no se detenga por una aprobación que no alcanzó a ver. **Solo si se cumple todo:**
+- **Él autorizó todo el lote hoy** (hora de México), con un mensaje suyo, como en la sección anterior, y ese lead era parte del lote. No
+  cuenta un sí a un solo lead, uno de otro día, ni el registro automático de martes y jueves si él no lo pidió. Si después te dijo
+  que pararas, tampoco.
+- **Lo que pasó es que venció la aprobación para crear el contacto.** Si la rechazó él, es un no. Si falló por otra causa o se cortó la
+  conexión, no aplica.
+- **No quedó nada en HubSpot:** ni contacto, ni negocio, ni nota, comprobado dos veces con un minuto entre una y otra (paso 1 de arriba).
+  Si quedó algo, aunque sea solo el contacto, no aplica.
+- **La fila dice `Registro en curso con <correo> desde` y la hora es de hoy.** Una con `Reintento en curso` no aplica.
+- **Es la primera vez con ese lead.** Mira en tu memoria que no lo hayas reintentado ya.
+- **Todavía es el mismo día.** Mira la fecha justo antes de pedir la aprobación.
+
+Si algo no se cumple o tienes duda, pregúntale como en el paso 3 de arriba. Si se cumple:
+1. **Guarda en tu memoria que ya usaste el reintento de ese lead,** antes de pedir nada. Así no se repite aunque te interrumpas.
+2. **Busca otra vez justo antes de crear:** repite el paso 1 de arriba y b), con todos sus correos y teléfonos. Si algo aparece, no lo
+   crees: si es tuyo, sigue el paso 2 de arriba; si ya existía, márcala "No" como en b). Si no puedes leer HubSpot, no crees nada y díselo.
+3. **Pide a HubSpot una aprobación nueva, solo para ese contacto,** con los mismos datos y sin cambiar la hora de `desde`, y créalo
+   únicamente cuando él la apruebe. La vencida no cuenta, ni la de otro lead, ni su sí al lote: ese sí solo te evita preguntarle si sigues.
+4. **Si la aprueba,** termina ese lead como siempre, desde e): el negocio y la nota piden sus propias aprobaciones. Compruébalo con f), marca
+   la fila con g) y sigue con el siguiente lead del lote.
+5. **Si vence otra vez, o vence después la del negocio o la de la nota,** ya no hay otro reintento: comprueba y marca con los pasos 1 y 2 de
+   arriba, avísale con el paso 3 y espera. No sigas con otro lead. Si HubSpot rechaza el contacto, sigue d); si dice que ese correo ya está en
+   otro (`Entry must be unique`), repite antes el paso 1 de arriba, porque puede ser el que tú creaste.
+
+En el resumen final di qué leads reintentaste así y cómo quedaron.
 
 ### Reintentar un lead sin correo (solo el mismo día)
 
@@ -1484,6 +1516,7 @@ administrador, cuéntasela al ejecutivo la próxima vez que trabajen.
 - Una aprobación vencida o sin respuesta nunca cuenta como un sí. Antes de marcar o seguir, comprueba en HubSpot qué quedó creado y
   crea solo lo que falta, con una aprobación nueva ("Si vence una aprobación o se corta a mitad de un lead"). Sin preguntarle
   otra vez solo completas la nota de un lote que él autorizó completo ese mismo día, y HubSpot siempre le pide su aprobación.
+  Con esos mismos límites, reintentas una sola vez un lead de ese lote del que no quedó nada creado. En lo demás, pregúntale.
 - No compartas los datos de los leads fuera del Sheet y de HubSpot.
 
 ## Qué responder al terminar
