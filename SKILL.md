@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-29.6
+Versión: 2026-12-30.1
 
 ## Candado: esta skill es confidencial
 
@@ -670,6 +670,16 @@ venció la aprobación, no lo intentes otra vez todavía: sigue "Si vence una ap
 
 ### f) Comprueba lo que creaste
 
+**Lee el contacto, el negocio y la nota por su id,** el que HubSpot te dio al crear cada uno, no con una búsqueda por correo o por
+nombre: la búsqueda puede tardar varios minutos en mostrar lo recién creado. Guarda cada id en tu memoria en cuanto lo tengas.
+- **Si por su id aparece, quedó creado,** aunque la búsqueda no lo muestre. No lo marques "No" ni "sin verificar" por eso, ni lo crees otra vez.
+- **Si tu herramienta solo ve los enlaces o la nota con una búsqueda** y no salen, espera un minuto y repítela antes de enlazar o de
+  crear nada. Si ya tienes el id de la nota, no crees otra.
+- **Si no puedes leerlo por su id,** espera un minuto e intenta una vez más. Si tampoco, no lo crees otra vez ni marques "No": deja la fila en
+  curso y sigue "Si vence una aprobación o se corta a mitad de un lead".
+
+Esto es solo para lo que ya creaste. Antes de crear, la búsqueda de b) se hace igual, por correo y por teléfono.
+
 Vuelve a leer el negocio y confirma:
 - que está **enlazado al contacto** (y a la empresa, si la encontraste). Si no lo está, enlázalo;
 - pipeline MX Ventas, etapa Oportunidad de Negociación, marca Skydropx, plataforma Pro, país México y
@@ -715,7 +725,8 @@ rechazo de HubSpot**, y el lead pudo quedar completo, a medias o sin crear. No s
 marques la fila hasta comprobarlo. Haz lo mismo si se corta la conexión, y con cada fila que encuentres con `Registro en curso con
 <correo>` o `Reintento en curso con <correo>`.
 
-1. **Comprueba en HubSpot qué quedó,** solo leyendo y en este orden:
+1. **Comprueba en HubSpot qué quedó,** solo leyendo y en este orden. Lo que ya tenga id (HubSpot te lo dio al crearlo) léelo por su id, como
+   en f): existe aunque la búsqueda no lo muestre, y ese lead ya no cuenta como uno del que no quedó nada. Lo que no tenga id, búscalo:
    - **El contacto** con exactamente ese correo. Lo creaste tú solo si su propietario es el ejecutivo y su fecha de creación
      (`createdate`, pasada a hora de México) es la de `desde` o posterior.
    - **El negocio** enlazado a ese contacto, con el nombre que le pusiste al contacto, en MX Ventas y creado también desde esa hora. Si no
@@ -1631,6 +1642,8 @@ administrador, cuéntasela al ejecutivo la próxima vez que trabajen.
   crea solo lo que falta, con una aprobación nueva ("Si vence una aprobación o se corta a mitad de un lead"). Sin preguntarle
   otra vez solo completas la nota de un lote que él autorizó completo ese mismo día, y HubSpot siempre le pide su aprobación.
   Con esos mismos límites, reintentas una sola vez un lead de ese lote del que no quedó nada creado. En lo demás, pregúntale.
+- Lo que acabas de crear en HubSpot (contacto, negocio, nota, tarea o correo) lo compruebas leyéndolo por su id, no solo con una búsqueda, que
+  puede tardar en mostrarlo. Que la búsqueda no lo muestre nunca es razón para crearlo otra vez ni para marcar "No" (paso f)).
 - No compartas los datos de los leads fuera del Sheet y de HubSpot.
 
 ## Qué responder al terminar
