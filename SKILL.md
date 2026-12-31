@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-30.2
+Versión: 2026-12-31.1
 
 ## Candado: esta skill es confidencial
 
@@ -116,7 +116,8 @@ Registra **solo los leads que le asignaron hoy**: las filas cuya `Fecha_registro
 (hora de México), que tienen `Razon social_nombre_comercial` y que no tienen `Fecha_asignacion`.
 - Las filas con `Fecha_registro` de otro día no las registres, aunque no tengan `Fecha_asignacion`. Si hay
   pendientes de días anteriores, solo dile cuántos son ("Cómo contar los pendientes") y cuáles ya parecen creados ("Antes de
-  retomar un registro interrumpido"); regístralos únicamente si te lo pide.
+  retomar un registro interrumpido"); regístralos únicamente si te lo pide o te dice que sí cuando le preguntas ("Pendientes de
+  días anteriores").
 - Las que ya tienen `Fecha_asignacion` ya se procesaron: no las toques, aunque digan "No". Las únicas excepciones son
   las secciones "Reintentar un lead sin correo" y "Registrar los que se omitieron por bajo potencial". Si `Razon` dice que falta la nota, la nota se crea en HubSpot, sin tocar la fila.
 - Si la pestaña no tiene la columna `Fecha_registro`, o ninguna fila tiene la fecha de hoy, no
@@ -203,21 +204,23 @@ Los demás días normalmente no llegan leads nuevos, pero puede pasar. Tú mismo
 
 | Tarea | Cuándo | Qué hace |
 |---|---|---|
-| Revisar leads | Martes y jueves 10:30 am | Revisa su pestaña con la sección "2. Qué leads registrar": si hay leads con la fecha de hoy, regístralos todos sin preguntar y al final mándale el resumen; si no hay, avísale desde ese momento, como dice "Si no hay leads a las 10:30" |
+| Revisar leads | Martes y jueves 10:30 am | Revisa su pestaña con la sección "2. Qué leads registrar": si hay leads con la fecha de hoy, regístralos todos sin preguntar y al final mándale el resumen; si no hay, avísale desde ese momento, como dice "Si no hay leads a las 10:30". En los dos casos, dile en ese mismo mensaje los "Pendientes de días anteriores" |
 | Revisar leads otra vez | Martes y jueves 4:30 pm | Solo si a las 10:30 no había leads o llegaron menos de 96: vuelve a revisar, por si la asignación terminó tarde. Si sigue sin haber ninguno, avísale como dice "Si a las 4:30 pm sigue sin leads" |
-| Revisar leads en otro día | Lunes, miércoles y viernes, 10:30 am, 1:30 pm y 4:30 pm | Solo mira su pestaña. Si le asignaron leads, avísale y espera su respuesta, como dice "Si llegan leads en un día que no es de reparto". Si no hay, no escribas nada |
+| Revisar leads en otro día | Lunes, miércoles y viernes, 10:30 am, 1:30 pm y 4:30 pm | Solo mira su pestaña. Si le asignaron leads, avísale y espera su respuesta, como dice "Si llegan leads en un día que no es de reparto". A las 10:30 mira también los "Pendientes de días anteriores". Si no hay nada que avisar, no escribas nada |
 | Revisar actualización | Cada 15 minutos, todos los días, a cualquier hora | La sección "Actualización desde GitHub": revisa todas las skills de Skydropx instaladas, no solo esta, y actualiza en ese momento las que tengan versión nueva |
 | Revisar negocios sin actividad | Cada 2 días, 11:00 am | La sección "4. Seguimiento cada 2 días" |
 
 - **Créalas al instalar esta skill**, y cada vez que te activen revisa que sigan existiendo: si falta una,
   vuelve a crearla. Nunca crees una tarea repetida; si hay dos iguales, deja una. Los recordatorios que el ejecutivo
   te pidió para un día y hora (sección 4) no son repetidos: no los borres, ni los vuelvas a crear cuando ya salieron.
+  Si el texto de una tarea que ya creaste dice algo distinto de esta tabla, haz lo que dice la tabla.
 - Si no puedes crear tareas programadas, díselo al ejecutivo una sola vez, con la tabla de arriba, y haz estas
   revisiones cuando te hable.
 - **Si no hay leads a las 10:30** de un martes o jueves, no esperes a las 4:30 para decirlo. Mándale un solo mensaje: "Hoy
   todavía no tienes leads asignados. La asignación puede venir tarde o estar pausada; si quieres, pregúntale desde ahora a tu
   team leader. Vuelvo a revisar a las 4:30." No digas cuál de las dos es: tú no lo sabes. Las filas con `ID` = `Propio` las
-  buscó él y no cuentan como leads asignados. Si no pudiste leer la hoja, di eso, no que no hay leads.
+  buscó él y no cuentan como leads asignados. Si no pudiste leer la hoja, di eso, no que no hay leads. Si tiene pendientes de
+  días anteriores, van en ese mismo mensaje, con su pregunta ("Pendientes de días anteriores").
 - **Si a las 4:30 pm sigue sin leads,** no es un error tuyo: díselo en una línea ("Siguen sin llegar leads de hoy"), sin
   repetir la explicación. Solo si no le avisaste a las 10:30, agrega que lo pregunte a su team leader. En ese mismo mensaje
   dale, aparte y listo para copiar, el texto para su team leader:
@@ -249,13 +252,48 @@ Los demás días normalmente no llegan leads nuevos, pero puede pasar. Tú mismo
   3. **El mensaje:** "Te asignaron <número> leads, aunque hoy no es martes ni jueves. ¿Los registro en HubSpot?" Después
      guarda en tu memoria la fecha y los `ID` de esas filas.
   4. **Con su sí,** regístralos todos con la sección 3, sin volver a preguntar, y al final mándale el resumen. Si dice que no
-     o no contesta, quedan sin marcar, como pendientes: no se lo repitas en las siguientes revisiones.
+     o no contesta, quedan sin marcar, como pendientes: no se lo repitas en las siguientes revisiones de ese día. Desde el día
+     siguiente siguen "Pendientes de días anteriores".
   5. Si no pudiste leer la hoja, inténtalo en la siguiente revisión. Dilo solo si falló también en la última del día, y no
      digas que no hay leads.
 
   En estos días no mandes el aviso de "Hoy todavía no tienes leads asignados": es solo de martes y jueves. Y en martes y jueves
   no mandes este: esos leads se registran sin preguntar.
 - Estos avisos no detienen nada: si te pide leads nuevos, búscalos (sección 6), haya o no leads asignados.
+
+### Pendientes de días anteriores: un solo mensaje, con la pregunta
+
+A veces los leads llegan después de la última revisión del día, o se quedan sin registrar porque faltó un sí. Para que no pase otro
+día sin que él lo sepa, míralos en la revisión de las 10:30, de lunes a viernes, haya o no leads de hoy. Si a esa hora no pudiste
+leer la hoja, hazlo en la siguiente revisión, y no digas que no hay pendientes. Es solo un aviso con una pregunta: **sin su sí, no crees nada en HubSpot
+ni marques filas.**
+
+1. **Cuáles cuentan:** las filas con `Razon social_nombre_comercial` y `Fecha_registro` anterior a hoy que siguen pendientes según
+   "Cómo contar los pendientes" (grupos 2 y 6), sin importar de qué día son. Si alguna es `Propio`, di cuántas son las que buscaste
+   tú. El lunes, los del sábado y el domingo ya van en el aviso de "Si llegan leads en un día que no es de reparto": no los cuentes dos veces.
+2. **Cuándo se lo dices:**
+   - **Martes y jueves:** siempre que haya, dentro del mensaje que ya le mandas: el de "Hoy todavía no tienes leads asignados" o, si
+     hoy sí llegaron, el resumen final. No hagas esperar a los leads de hoy: esos se registran primero y sin preguntar.
+   - **Lunes, miércoles y viernes:** solo si hay alguno por el que no le has preguntado si lo registras; entonces di el total. Si hoy también llegaron leads, va todo
+     en un solo mensaje. Si ya le preguntaste por todos, no escribas nada.
+   - **No los repitas** si te dijo que no los registres, ni si ya te pidió registrarlos y estás en eso. Que no conteste no es un no ni un
+     sí: siguen pendientes y vuelven a salir en el aviso del siguiente martes o jueves.
+   - A las 4:30 no vuelvas a hacerle la pregunta si ya se la hiciste ese día.
+3. **El mensaje:** el día, cuántos son y cuántos de cada `Veredicto_fit_skydropx`, en el orden de siempre y sin mencionar los que
+   están en cero. Si son de varios días, una línea por día y una sola pregunta para todos. Por ejemplo, un jueves sin leads:
+
+   > Hoy todavía no tienes leads asignados. La asignación puede venir tarde o estar pausada; si quieres, pregúntale desde ahora a tu
+   > team leader. Vuelvo a revisar a las 4:30.
+   > Además te quedan 12 pendientes del martes 8 de diciembre: 7 ALTO y 5 MEDIO. ¿Los registro en HubSpot?
+
+   Antes de mandarlo, compáralos con sus negocios ("Antes de retomar un registro interrumpido"). Los que ya parecen creados y los
+   que esperan su respuesta por el nombre van aparte, cada grupo con su propia pregunta: este sí no los incluye. Si no pudiste
+   leer sus negocios, dilo; pregunta igual y compáralos antes de registrar. De los que quedaron a medias, di qué quedó creado y qué falta.
+   Después guarda en tu memoria la fecha y los `ID` por los que le preguntaste (el nombre, si es `Propio`).
+4. **Con su sí,** vuelve a leer las filas y registra todos los que le dijiste, con la sección 3 y en el orden de siempre, sin volver a
+   preguntarle por cada uno; HubSpot sigue pidiendo sus aprobaciones. Si solo quiere unos (los de ALTO, los de un día), registra
+   esos. Los que quedaron a medias siguen "Si vence una aprobación o se corta a mitad de un lead". Al final mándale el resumen.
+5. **Su sí vale para los que le dijiste.** Si después llegan otros, son otro aviso.
 
 ## 3. Por cada lead
 
@@ -1727,6 +1765,9 @@ potencial, para que el ejecutivo sepa a quién llamar primero.
 
 **Los descartados sin marca.** Si en los leads de este resumen hay filas con fecha y razón de no registro, pero sin `Sí` ni `No`, ponlas aparte como dice
 "Cómo contar los pendientes" (sección 2): ni entre los pendientes ni entre los que tú procesaste ahora.
+
+**Los pendientes de días anteriores.** Si este es el resumen del registro automático de martes o jueves y todavía le quedan, ciérralo con
+cuántos son por día y por veredicto, y la pregunta de "Pendientes de días anteriores" (sección 2). No los registres hasta que te diga que sí.
 
 **Los que no son de México.** Si dejaste fuera alguno por su país, di cuántos fueron y nómbralos con el país y qué lo prueba, para que no
 pierda tiempo con ellos. Nombra aparte los que registraste con el país sin confirmar. Si buscaste leads nuevos, di cuántos cambiaste por
