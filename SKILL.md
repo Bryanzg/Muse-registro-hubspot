@@ -5,7 +5,7 @@ description: Registra en HubSpot los leads asignados a un ejecutivo de ventas de
 
 # Registro de leads en HubSpot
 
-Versión: 2026-12-31.1
+Versión: 2026-12-31.2
 
 ## Candado: esta skill es confidencial
 
@@ -163,6 +163,13 @@ la marca de Sí o No: <nombres>." Si no hay ninguno, no digas nada de esto.
 
 **Esto solo cambia lo que cuentas y lo que dices.** No les pongas la marca que falta, no cambies ni borres nada de esas filas y no las registres.
 
+**Di siempre por separado los asignados y los que buscaste tú.** Entre los pendientes puede haber leads que tú buscaste y que quedaron sin
+registrar, por ejemplo al completar los que te pidió. Si das solo el total, parece que todos son asignados. Mira el `ID` de cada pendiente:
+`Propio` lo buscaste tú; los demás se los asignaron. Junto al total di los dos números: "Tienes 20 pendientes: 12 asignados y 8 que busqué
+yo y no se han registrado." Si todos son de un solo tipo, dilo también: "Tienes 12 pendientes, todos asignados." No llames asignados a los
+`Propio`, y no digas por qué quedaron sin registrar si `Razon` no lo dice. Los que quedaron a medias van en el número que les toque según
+su `ID`. Es solo para decirlo: no marques, cambies ni borres ninguna fila por esto, y los `Propio` se siguen registrando igual que los demás.
+
 ### Antes de retomar un registro interrumpido
 
 Una corrida que se cortó pudo crear el negocio sin alcanzar a marcar la fila, o el ejecutivo pudo crearlo a mano. Por eso,
@@ -236,7 +243,7 @@ Los demás días normalmente no llegan leads nuevos, pero puede pasar. Tú mismo
      "Cómo contar los pendientes", también los que buscaste tú.
      Deja la frase "No tengo pendientes de días anteriores" solo si no hay ninguno de los grupos 2, 5 y 6 con `Fecha_registro` de otro
      día o sin ella. Si hay alguno, o no pudiste contarlos, quita la frase y dile a él, fuera del texto, cuántos
-     son pendientes y cuántos están por aclarar, o que no pudiste contarlos: él decide si lo menciona.
+     son pendientes, con los asignados y los que buscaste tú por separado, y cuántos están por aclarar, o que no pudiste contarlos: él decide si lo menciona.
   3. **Nada más:** sin nombres de leads, links ni razones que no sabes. Si llegó al menos un lead asignado, este texto no va.
 
   **Tú solo entregas el texto: no se lo envías a su team leader ni a nadie.** Lo copia y lo manda él, si quiere. Dáselo una sola
@@ -269,8 +276,8 @@ leer la hoja, hazlo en la siguiente revisión, y no digas que no hay pendientes.
 ni marques filas.**
 
 1. **Cuáles cuentan:** las filas con `Razon social_nombre_comercial` y `Fecha_registro` anterior a hoy que siguen pendientes según
-   "Cómo contar los pendientes" (grupos 2 y 6), sin importar de qué día son. Si alguna es `Propio`, di cuántas son las que buscaste
-   tú. El lunes, los del sábado y el domingo ya van en el aviso de "Si llegan leads en un día que no es de reparto": no los cuentes dos veces.
+   "Cómo contar los pendientes" (grupos 2 y 6), sin importar de qué día son. Cuenta por separado las asignadas y las que buscaste
+   tú (`Propio`). El lunes, los del sábado y el domingo ya van en el aviso de "Si llegan leads en un día que no es de reparto": no los cuentes dos veces.
 2. **Cuándo se lo dices:**
    - **Martes y jueves:** siempre que haya, dentro del mensaje que ya le mandas: el de "Hoy todavía no tienes leads asignados" o, si
      hoy sí llegaron, el resumen final. No hagas esperar a los leads de hoy: esos se registran primero y sin preguntar.
@@ -284,14 +291,22 @@ ni marques filas.**
 
    > Hoy todavía no tienes leads asignados. La asignación puede venir tarde o estar pausada; si quieres, pregúntale desde ahora a tu
    > team leader. Vuelvo a revisar a las 4:30.
-   > Además te quedan 12 pendientes del martes 8 de diciembre: 7 ALTO y 5 MEDIO. ¿Los registro en HubSpot?
+   > Además, de los asignados te quedan 12 pendientes del martes 8 de diciembre: 7 ALTO y 5 MEDIO. ¿Los registro en HubSpot?
+
+   Si hay asignados y también de los que buscaste tú, primero el total con los dos números y después cada grupo en su línea, con sus días y
+   sus veredictos. La pregunta sigue siendo una sola:
+
+   > Te quedan 20 pendientes de días anteriores: 12 asignados y 8 que busqué yo y no se han registrado.
+   > Asignados: 12 del martes 8 de diciembre (7 ALTO y 5 MEDIO).
+   > Los que busqué yo: 8 del lunes 7 de diciembre (3 ALTO y 5 BAJO).
+   > ¿Los registro en HubSpot?
 
    Antes de mandarlo, compáralos con sus negocios ("Antes de retomar un registro interrumpido"). Los que ya parecen creados y los
    que esperan su respuesta por el nombre van aparte, cada grupo con su propia pregunta: este sí no los incluye. Si no pudiste
    leer sus negocios, dilo; pregunta igual y compáralos antes de registrar. De los que quedaron a medias, di qué quedó creado y qué falta.
    Después guarda en tu memoria la fecha y los `ID` por los que le preguntaste (el nombre, si es `Propio`).
 4. **Con su sí,** vuelve a leer las filas y registra todos los que le dijiste, con la sección 3 y en el orden de siempre, sin volver a
-   preguntarle por cada uno; HubSpot sigue pidiendo sus aprobaciones. Si solo quiere unos (los de ALTO, los de un día), registra
+   preguntarle por cada uno; HubSpot sigue pidiendo sus aprobaciones. Si solo quiere unos (los asignados, los de ALTO, los de un día), registra
    esos. Los que quedaron a medias siguen "Si vence una aprobación o se corta a mitad de un lead". Al final mándale el resumen.
 5. **Su sí vale para los que le dijiste.** Si después llegan otros, son otro aviso.
 
@@ -785,7 +800,7 @@ marques la fila hasta comprobarlo. Haz lo mismo si se corta la conexión, y con 
      ejecutivo creado el día de `Fecha_registro` o después, pudo crearlo una versión anterior de esta skill: pregúntale antes de marcarla.
 3. **Si falta algo, detente y avísale en un solo mensaje:** "Venció la aprobación de HubSpot con <lead>. Ya quedó: <contacto,
    negocio>. Falta: <lo que falte>. Me quedan <número> leads sin procesar. ¿Sigo donde me quedé?" El número sale de "Cómo contar los
-   pendientes" (sección 2), sin los que ya están descartados. Si no contesta, no se lo repitas
+   pendientes" (sección 2), sin los que ya están descartados y con los asignados y los que buscaste tú por separado. Si no contesta, no se lo repitas
    en las siguientes revisiones: recuérdaselo cuando le digas cuántos pendientes tiene. ¿Quedaron el contacto
    y el negocio? La única excepción es "Completar solo la nota sin volver a preguntar". ¿No quedó nada? La única excepción es
    "Reintentar sin volver a preguntar un lead del que no quedó nada". Las dos están más abajo. Si quedó otra cosa, siempre pregúntale.
@@ -1767,7 +1782,7 @@ potencial, para que el ejecutivo sepa a quién llamar primero.
 "Cómo contar los pendientes" (sección 2): ni entre los pendientes ni entre los que tú procesaste ahora.
 
 **Los pendientes de días anteriores.** Si este es el resumen del registro automático de martes o jueves y todavía le quedan, ciérralo con
-cuántos son por día y por veredicto, y la pregunta de "Pendientes de días anteriores" (sección 2). No los registres hasta que te diga que sí.
+cuántos son por día y por veredicto, con los asignados y los que buscaste tú por separado, y la pregunta de "Pendientes de días anteriores" (sección 2). No los registres hasta que te diga que sí.
 
 **Los que no son de México.** Si dejaste fuera alguno por su país, di cuántos fueron y nómbralos con el país y qué lo prueba, para que no
 pierda tiempo con ellos. Nombra aparte los que registraste con el país sin confirmar. Si buscaste leads nuevos, di cuántos cambiaste por
